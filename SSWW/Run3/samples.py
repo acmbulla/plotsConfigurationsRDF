@@ -59,8 +59,12 @@ samples['higgs'] = {
 samples['OSWW'] = {
 }  
 
-samples['VBS_SSWW'] = {
-}
+# COMMENTATO. `VBS_SSWW` e' il campione inclusivo EWK+QCD dello stesso stato
+# finale che LL/TL/TT decompongono, e con WW_EWK, WW_QCD e WW_Int nella lista
+# sarebbe gli stessi eventi una seconda volta. Resta qui perche' serve di nuovo
+# appena si vuole il confronto polarizzati-contro-inclusivo.
+# samples['VBS_SSWW'] = {
+# }
 
 samples['VBS_SSWW_WWCM_LL'] = {
 }

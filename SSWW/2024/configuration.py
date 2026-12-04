@@ -2,7 +2,12 @@
 
 tag = 'SSWW'
 # tagger = 'SSWW_260923_test24'
-tagger = '261012_24'
+# La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
+# proposito: il run precedente sta in rootFile/261012_24 e non va
+# sovrascritto, anche perche' e' quello con cui si confronta.
+tagger = '261130_24'
+
+# tagger = '261012_24'
 # tagger = '261014_vdebug3_24'
 
 # used by mkShape to define output directory for root files
@@ -44,3 +49,8 @@ outputDirDatacard = 'datacards/' + tagger
 
 scripts_run_folder    = "${MY_PATH_JOBS}/2024/"+tag+"_"+tagger+"/run_scripts"
 script_batch_location = "${MY_PATH_JOBS}/2024/"+tag+"_"+tagger+"/batch_scripts"
+
+jobs_config = {
+    'submitBatch': {'jobFlavour': 'nextweek'},
+    'haddBatch':   {'jobFlavour': 'nextweek'},
+}

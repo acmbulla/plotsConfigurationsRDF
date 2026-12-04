@@ -32,6 +32,27 @@ using namespace std;
 
 typedef std::map<std::string,std::map<std::string,std::string>> map_dict;
 
+// Tetto in pT per la lettura della fake rate.
+//
+// GetRate fa min(pt, lepton_pt_max), quindi ogni leptone sopra i 35 GeV legge
+// il bin 35-40 e i bin 40-45 e 45-50 della mappa non vengono usati mai. E' una
+// scelta, non una svista: sopra i 35 GeV il MC prompt vale l'84-102% dei dati
+// tight nelle regioni di stesso segno, quindi li' la rate misurata e' il
+// residuo di due numeri grandi e congelarla e' piu' robusto che seguirla.
+//
+// Il prezzo e' che nei bin alti la stima SOTTOSTIMA, perche' la rate vera
+// continua a salire.
+//
+// Era scritto dieci volte a mano nei punti di chiamata; qui sta una volta.
+// Un valore <= 0 direbbe a GetRate di usare il centro dell'ultimo bin, cioe'
+// di leggere la mappa fino in fondo.
+//
+// L'abs(eta) in GetRate e' un'altra cosa e RESTA: le mappe dell'AN sono
+// binnate in |eta| (bordi 0, 1.479, 2.5), quindi li' e' la lettura giusta, e
+// toglierlo manderebbe ogni leptone a eta negativo nell'underflow. Le mappe
+// con eta segnato hanno il loro reader, fake_rate_reader_regions.cc.
+static constexpr double FR_PT_MAX = 35.;
+
 class fake_rate_reader{
 public:
 
@@ -524,7 +545,7 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_ele_,  pt1, eta1, -999.);
     p1  = std::get<0>(p);
     pE1 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt1, eta1,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt1, eta1, FR_PT_MAX);
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
@@ -536,7 +557,7 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_muon_,  pt1, eta1, -999.);
     p1  = std::get<0>(p);
     pE1 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt1, eta1,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt1, eta1, FR_PT_MAX);
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
@@ -550,7 +571,7 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_ele_,  pt2, eta2, -999.);
     p2  = std::get<0>(p);
     pE2 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt2, eta2,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt2, eta2, FR_PT_MAX);
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
@@ -562,7 +583,7 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_muon_,  pt2, eta2, -999.);
     p2  = std::get<0>(p);
     pE2 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt2, eta2,  35.);
+    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt2, eta2, FR_PT_MAX);
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
@@ -665,7 +686,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_ele_,  pt1, eta1, -999.);
     p1  = std::get<0>(p);
     pE1 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt1, eta1,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt1, eta1, FR_PT_MAX);
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
@@ -677,7 +698,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_muon_,  pt1, eta1, -999.);
     p1  = std::get<0>(p);
     pE1 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt1, eta1,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt1, eta1, FR_PT_MAX);
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
@@ -691,7 +712,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_ele_,  pt2, eta2, -999.);
     p2  = std::get<0>(p);
     pE2 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt2, eta2,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt2, eta2, FR_PT_MAX);
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
@@ -703,7 +724,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_muon_,  pt2, eta2, -999.);
     p2  = std::get<0>(p);
     pE2 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt2, eta2,  35.);
+    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt2, eta2, FR_PT_MAX);
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
@@ -717,7 +738,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_ele_,  pt3, eta3, -999.);
     p3  = std::get<0>(p);
     pE3 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt3, eta3,   35.);
+    std::tuple<double,double> f = GetRate(fake_rate_ele_,    pt3, eta3, FR_PT_MAX);
     f3  = std::get<0>(f);
     fE3 = std::get<1>(f);
 
@@ -729,7 +750,7 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     std::tuple<double,double> p = GetRate(prompt_rate_muon_,  pt3, eta3, -999.);
     p3  = std::get<0>(p);
     pE3 = std::get<1>(p);
-    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt3, eta3,  35.);
+    std::tuple<double,double> f = GetRate(fake_rate_muon_,    pt3, eta3, FR_PT_MAX);
     f3  = std::get<0>(f);
     fE3 = std::get<1>(f);
 

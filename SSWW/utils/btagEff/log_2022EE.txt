@@ -1,0 +1,136 @@
+DeepFlavB
+loose0.0614
+medium0.3196
+tight0.73
+xtight0.8184
+xxtight0.9542
+PNetB
+loose0.0499
+medium0.2605
+tight0.6915
+xtight0.8033
+xxtight0.9664
+RobustParTAK4B
+loose0.0897
+medium0.451
+tight0.8604
+xtight0.9234
+xxtight0.9893
+Warning in <TClass::Init>: no dictionary for class edm::Hash<1> is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessHistory is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessConfiguration is available
+Warning in <TClass::Init>: no dictionary for class edm::ParameterSetBlob is available
+Warning in <TClass::Init>: no dictionary for class pair<edm::Hash<1>,edm::ParameterSetBlob> is available
+15 mappe in una passata (3 branch): DeepFlavB/loose DeepFlavB/medium DeepFlavB/tight DeepFlavB/xtight DeepFlavB/xxtight PNetB/loose PNetB/medium PNetB/tight PNetB/xtight PNetB/xxtight RobustParTAK4B/loose RobustParTAK4B/medium RobustParTAK4B/tight RobustParTAK4B/xtight RobustParTAK4B/xxtight
+conto gli eventi (apre tutti i file, puo' durare)...
+40414012 eventi
+  1%  808280/40414012  18s trascorsi, ~904s rimasti
+  3%  1616560/40414012  39s trascorsi, ~942s rimasti
+  5%  2424840/40414012  58s trascorsi, ~911s rimasti
+  7%  3233120/40414012  78s trascorsi, ~902s rimasti
+  9%  4041400/40414012  96s trascorsi, ~869s rimasti
+  11%  4849680/40414012  116s trascorsi, ~855s rimasti
+  13%  5657960/40414012  135s trascorsi, ~831s rimasti
+  15%  6466240/40414012  154s trascorsi, ~810s rimasti
+  17%  7274520/40414012  172s trascorsi, ~786s rimasti
+  19%  8082800/40414012  196s trascorsi, ~787s rimasti
+  21%  8891080/40414012  217s trascorsi, ~770s rimasti
+  23%  9699360/40414012  238s trascorsi, ~754s rimasti
+  25%  10507640/40414012  258s trascorsi, ~735s rimasti
+  27%  11315920/40414012  278s trascorsi, ~715s rimasti
+  29%  12124200/40414012  297s trascorsi, ~694s rimasti
+  31%  12932480/40414012  319s trascorsi, ~679s rimasti
+  33%  13740760/40414012  337s trascorsi, ~655s rimasti
+  35%  14549040/40414012  359s trascorsi, ~639s rimasti
+  37%  15357320/40414012  379s trascorsi, ~619s rimasti
+  39%  16165600/40414012  401s trascorsi, ~602s rimasti
+  41%  16973880/40414012  423s trascorsi, ~584s rimasti
+  43%  17782160/40414012  447s trascorsi, ~569s rimasti
+  45%  18590440/40414012  469s trascorsi, ~551s rimasti
+  47%  19398720/40414012  489s trascorsi, ~530s rimasti
+  49%  20207000/40414012  513s trascorsi, ~513s rimasti
+  51%  21015280/40414012  531s trascorsi, ~490s rimasti
+  -52%  21823560/40414012  551s trascorsi, ~469s rimasti
+  -50%  22631840/40414012  568s trascorsi, ~446s rimasti
+  -48%  23440120/40414012  590s trascorsi, ~427s rimasti
+  -46%  24248400/40414012  609s trascorsi, ~406s rimasti
+  -44%  25056680/40414012  637s trascorsi, ~390s rimasti
+  -42%  25864960/40414012  656s trascorsi, ~369s rimasti
+  -40%  26673240/40414012  679s trascorsi, ~349s rimasti
+  -38%  27481520/40414012  702s trascorsi, ~330s rimasti
+  -36%  28289800/40414012  726s trascorsi, ~311s rimasti
+  -34%  29098080/40414012  748s trascorsi, ~291s rimasti
+  -32%  29906360/40414012  767s trascorsi, ~269s rimasti
+  -30%  30714640/40414012  786s trascorsi, ~248s rimasti
+  -28%  31522920/40414012  807s trascorsi, ~227s rimasti
+  -26%  32331200/40414012  829s trascorsi, ~207s rimasti
+  -24%  33139480/40414012  849s trascorsi, ~186s rimasti
+  -22%  33947760/40414012  868s trascorsi, ~165s rimasti
+  -20%  34756040/40414012  890s trascorsi, ~144s rimasti
+  -18%  35564320/40414012  912s trascorsi, ~124s rimasti
+  -16%  36372600/40414012  931s trascorsi, ~103s rimasti
+  -14%  37180880/40414012  957s trascorsi, ~83s rimasti
+  -12%  37989160/40414012  975s trascorsi, ~62s rimasti
+  -10%  38797440/40414012  996s trascorsi, ~41s rimasti
+  -8%  39605720/40414012  1023s trascorsi, ~20s rimasti
+  -6%  40414000/40414012  1042s trascorsi, ~0s rimasti
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_DeepFlavB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_DeepFlavB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_DeepFlavB_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_DeepFlavB_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_DeepFlavB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_DeepFlavB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_DeepFlavB_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_DeepFlavB_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_DeepFlavB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_DeepFlavB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_DeepFlavB_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_DeepFlavB_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_DeepFlavB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_DeepFlavB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_DeepFlavB_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_DeepFlavB_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_DeepFlavB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_DeepFlavB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_DeepFlavB_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_DeepFlavB_xxtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_PNetB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_PNetB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_PNetB_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_PNetB_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_PNetB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_PNetB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_PNetB_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_PNetB_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_PNetB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_PNetB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_PNetB_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_PNetB_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_PNetB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_PNetB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_PNetB_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_PNetB_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_PNetB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_PNetB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_PNetB_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_PNetB_xxtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_RobustParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_RobustParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_RobustParTAK4B_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_RobustParTAK4B_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_RobustParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_RobustParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_RobustParTAK4B_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_RobustParTAK4B_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_RobustParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_RobustParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_RobustParTAK4B_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_RobustParTAK4B_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_RobustParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_RobustParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_RobustParTAK4B_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_RobustParTAK4B_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/bjet_eff_2022EE_ttbar_RobustParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/cjet_eff_2022EE_ttbar_RobustParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/efficiencies/ljet_eff_2022EE_ttbar_RobustParTAK4B_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2022EE/bTagEff_2022EE_ttbar_RobustParTAK4B_xxtight.root

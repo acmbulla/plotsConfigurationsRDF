@@ -1,0 +1,136 @@
+DeepFlavB
+loose0.048
+medium0.2435
+tight0.6563
+xtight0.7671
+xxtight0.9483
+PNetB
+loose0.0359
+medium0.1919
+tight0.6133
+xtight0.7544
+xxtight0.9688
+RobustParTAK4B
+loose0.0683
+medium0.3494
+tight0.7994
+xtight0.8877
+xxtight0.9883
+Warning in <TClass::Init>: no dictionary for class edm::Hash<1> is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessHistory is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessConfiguration is available
+Warning in <TClass::Init>: no dictionary for class edm::ParameterSetBlob is available
+Warning in <TClass::Init>: no dictionary for class pair<edm::Hash<1>,edm::ParameterSetBlob> is available
+15 mappe in una passata (3 branch): DeepFlavB/loose DeepFlavB/medium DeepFlavB/tight DeepFlavB/xtight DeepFlavB/xxtight PNetB/loose PNetB/medium PNetB/tight PNetB/xtight PNetB/xxtight RobustParTAK4B/loose RobustParTAK4B/medium RobustParTAK4B/tight RobustParTAK4B/xtight RobustParTAK4B/xxtight
+conto gli eventi (apre tutti i file, puo' durare)...
+11828086 eventi
+  1%  236561/11828086  7s trascorsi, ~379s rimasti
+  3%  473122/11828086  16s trascorsi, ~396s rimasti
+  5%  709683/11828086  22s trascorsi, ~357s rimasti
+  7%  946244/11828086  30s trascorsi, ~355s rimasti
+  9%  1182805/11828086  38s trascorsi, ~344s rimasti
+  11%  1419366/11828086  43s trascorsi, ~317s rimasti
+  13%  1655927/11828086  49s trascorsi, ~306s rimasti
+  15%  1892488/11828086  56s trascorsi, ~296s rimasti
+  17%  2129049/11828086  66s trascorsi, ~301s rimasti
+  19%  2365610/11828086  78s trascorsi, ~314s rimasti
+  21%  2602171/11828086  86s trascorsi, ~305s rimasti
+  23%  2838732/11828086  97s trascorsi, ~307s rimasti
+  25%  3075293/11828086  104s trascorsi, ~297s rimasti
+  27%  3311854/11828086  111s trascorsi, ~286s rimasti
+  29%  3548415/11828086  116s trascorsi, ~271s rimasti
+  31%  3784976/11828086  126s trascorsi, ~267s rimasti
+  33%  4021537/11828086  131s trascorsi, ~255s rimasti
+  35%  4258098/11828086  138s trascorsi, ~246s rimasti
+  37%  4494659/11828086  147s trascorsi, ~241s rimasti
+  39%  4731220/11828086  154s trascorsi, ~232s rimasti
+  41%  4967781/11828086  160s trascorsi, ~221s rimasti
+  43%  5204342/11828086  171s trascorsi, ~217s rimasti
+  45%  5440903/11828086  176s trascorsi, ~206s rimasti
+  47%  5677464/11828086  193s trascorsi, ~209s rimasti
+  49%  5914025/11828086  201s trascorsi, ~201s rimasti
+  51%  6150586/11828086  209s trascorsi, ~193s rimasti
+  53%  6387147/11828086  215s trascorsi, ~183s rimasti
+  55%  6623708/11828086  222s trascorsi, ~174s rimasti
+  57%  6860269/11828086  228s trascorsi, ~165s rimasti
+  59%  7096830/11828086  235s trascorsi, ~156s rimasti
+  61%  7333391/11828086  245s trascorsi, ~150s rimasti
+  63%  7569952/11828086  252s trascorsi, ~141s rimasti
+  65%  7806513/11828086  263s trascorsi, ~135s rimasti
+  67%  8043074/11828086  268s trascorsi, ~126s rimasti
+  69%  8279635/11828086  280s trascorsi, ~120s rimasti
+  71%  8516196/11828086  290s trascorsi, ~112s rimasti
+  73%  8752757/11828086  297s trascorsi, ~104s rimasti
+  75%  8989318/11828086  306s trascorsi, ~96s rimasti
+  77%  9225879/11828086  312s trascorsi, ~88s rimasti
+  79%  9462440/11828086  320s trascorsi, ~80s rimasti
+  81%  9699001/11828086  333s trascorsi, ~73s rimasti
+  83%  9935562/11828086  340s trascorsi, ~64s rimasti
+  85%  10172123/11828086  347s trascorsi, ~56s rimasti
+  87%  10408684/11828086  355s trascorsi, ~48s rimasti
+  89%  10645245/11828086  365s trascorsi, ~40s rimasti
+  91%  10881806/11828086  372s trascorsi, ~32s rimasti
+  93%  11118367/11828086  377s trascorsi, ~24s rimasti
+  95%  11354928/11828086  390s trascorsi, ~16s rimasti
+  97%  11591489/11828086  402s trascorsi, ~8s rimasti
+  99%  11828050/11828086  414s trascorsi, ~0s rimasti
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_DeepFlavB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_DeepFlavB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_DeepFlavB_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_DeepFlavB_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_DeepFlavB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_DeepFlavB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_DeepFlavB_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_DeepFlavB_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_DeepFlavB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_DeepFlavB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_DeepFlavB_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_DeepFlavB_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_DeepFlavB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_DeepFlavB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_DeepFlavB_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_DeepFlavB_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_DeepFlavB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_DeepFlavB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_DeepFlavB_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_DeepFlavB_xxtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_PNetB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_PNetB_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_PNetB_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_PNetB_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_PNetB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_PNetB_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_PNetB_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_PNetB_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_PNetB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_PNetB_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_PNetB_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_PNetB_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_PNetB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_PNetB_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_PNetB_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_PNetB_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_PNetB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_PNetB_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_PNetB_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_PNetB_xxtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_RobustParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_RobustParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_RobustParTAK4B_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_RobustParTAK4B_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_RobustParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_RobustParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_RobustParTAK4B_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_RobustParTAK4B_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_RobustParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_RobustParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_RobustParTAK4B_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_RobustParTAK4B_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_RobustParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_RobustParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_RobustParTAK4B_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_RobustParTAK4B_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/bjet_eff_2023BPix_ttbar_RobustParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/cjet_eff_2023BPix_ttbar_RobustParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/efficiencies/ljet_eff_2023BPix_ttbar_RobustParTAK4B_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2023BPix/bTagEff_2023BPix_ttbar_RobustParTAK4B_xxtight.root

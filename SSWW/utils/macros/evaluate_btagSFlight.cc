@@ -1,6 +1,8 @@
 #ifndef BTAGLIGHTSF
 #define BTAGLIGHTSF
 
+#include <algorithm>
+#include <cstddef>
 #include <vector>
 #include <map>
 #include <string>
@@ -54,22 +56,37 @@ class btagSFlight {
       )
     {
      
+        (void)nCleanJet;   // vedi sopra: non ci si fida del contatore
+
+     
         float btag_sf = 1.;
-        for (unsigned iJ{0}; iJ != nCleanJet; ++iJ) 
+        // La collezione passata e' la verita', NON nCleanJet. Negli alberi
+        // variati (_suffix) il contatore puo' essere quello nominale mentre gli
+        // array sono variati: il friend scrive nCleanJet senza suffisso, quindi
+        // la scansione del framework non lo ridefinisce (vedi
+        // scripts/checkSuffixFriends.py). Ciclare sul contatore leggeva fuori
+        // dai limiti quando la variazione fa uscire un jet dalla collezione
+        // (segfault in operator()), e saltava dei jet quando ne fa entrare uno.
+        const std::size_t nJ = std::min({CleanJet_pt.size(), CleanJet_eta.size(),
+                                         CleanJet_jetIdx.size()});
+        for (std::size_t iJ = 0; iJ < nJ; ++iJ)
         {
             if (CleanJet_pt[iJ] <= 20. || std::abs(CleanJet_eta[iJ]) >= 2.5) continue;
+            const std::size_t jIdx = CleanJet_jetIdx[iJ];
+            // mai indicizzare Jet_* fuori dai limiti, qualunque cosa passi l'albero
+            if (jIdx >= Jet_btag.size() || jIdx >= Jet_hadronFlavour.size()) continue;
 
-            if (Jet_btag[CleanJet_jetIdx[iJ]] > cset_btag_wps_->evaluate({WP_})) 
+            if (Jet_btag[jIdx] > cset_btag_wps_->evaluate({WP_})) 
             {
-                if (Jet_hadronFlavour[CleanJet_jetIdx[iJ]] == 0) 
+                if (Jet_hadronFlavour[jIdx] == 0) 
                     btag_sf *= cset_btag_light_->evaluate({shift_, WP_, 0, std::abs(CleanJet_eta[iJ]), CleanJet_pt[iJ]});
             }
             else 
             {
-                float btag_eff = getEff(CleanJet_pt[iJ], CleanJet_eta[iJ], Jet_hadronFlavour[CleanJet_jetIdx[iJ]]);
+                float btag_eff = getEff(CleanJet_pt[iJ], CleanJet_eta[iJ], Jet_hadronFlavour[jIdx]);
                 if (btag_eff == 1.) continue;
 
-                if (Jet_hadronFlavour[CleanJet_jetIdx[iJ]] == 0)
+                if (Jet_hadronFlavour[jIdx] == 0)
                     btag_sf *= (1-btag_eff*cset_btag_light_->evaluate({shift_, WP_, 0, std::abs(CleanJet_eta[iJ]), CleanJet_pt[iJ]}))/(1-btag_eff);
             }
         }

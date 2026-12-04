@@ -161,6 +161,57 @@ float computeZstar(
 
 
 //
+// computeZstarVV
+// z* del SISTEMA DI BOSONI, non del singolo leptone come computeZstar.
+//
+// Il sistema VV non e' ricostruibile in questo canale (due neutrini), quindi
+// si usa il proxy convenzionale  VV = l1 + l2 + MET,  con la MET presa come
+// 4-vettore di massa nulla e momento longitudinale nullo: SetPtEtaPhiM con
+// eta = 0 e m = 0 da' esattamente pz = 0 ed E = pT. Il pz del sistema viene
+// quindi solo dai due leptoni, e siccome si aggiunge energia senza aggiungere
+// pz la eta del proxy e' sistematicamente piu' vicina a zero di quella della
+// VV vera. E' una definizione riproducibile, che e' quel che serve a un taglio.
+//
+// Numeratore in valore assoluto, come in computeZstar.
+// I leptoni sono i primi due della collezione passata, con massa trascurata
+// (0.5 MeV su una scala di ~100 GeV: sposta la eta di ~1e-6).
+//
+// Restituisce 9999. quando la variabile non e' calcolabile (meno di due
+// jet o due leptoni, due jet alla stessa eta, sistema degenere con eta
+// non definita): il taglio delle regioni e' "< 0.75", quindi un valore
+// grande fa FALLIRE l'evento invece di farlo passare di straforo, che e'
+// quel che farebbe un -1.
+//
+float computeZstarVV(
+    const ROOT::RVec<float>& lep_pt,
+    const ROOT::RVec<float>& lep_eta,
+    const ROOT::RVec<float>& lep_phi,
+    float              MET_pt,
+    float              MET_phi,
+    const ROOT::RVec<float>& jet_eta
+) {
+    if ((int)jet_eta.size() < 2) return 9999.;
+    if ((int)lep_pt.size() < 2 || (int)lep_eta.size() < 2 || (int)lep_phi.size() < 2) return 9999.;
+
+    const float eta_avg   = (jet_eta[0] + jet_eta[1]) / 2.0;
+    const float delta_eta = std::abs(jet_eta[0] - jet_eta[1]);
+    if (delta_eta < 1e-6) return 9999.;
+
+    TLorentzVector vv, l, met;
+    for (int i = 0; i < 2; i++) {
+        l.SetPtEtaPhiM(lep_pt[i], lep_eta[i], lep_phi[i], 0.);
+        vv += l;
+    }
+    met.SetPtEtaPhiM(MET_pt, 0., MET_phi, 0.);   // eta = 0, m = 0  ->  pz = 0, E = pT
+    vv += met;
+
+    if (vv.Pt() < 1e-6) return 9999.;             // eta non definita
+
+    return std::abs(vv.Eta() - eta_avg) / delta_eta;
+}
+
+
+//
 // dr_lj
 // Returns RVec of 4 DeltaR values: dr(l1,j1), dr(l1,j2), dr(l2,j1), dr(l2,j2)
 //

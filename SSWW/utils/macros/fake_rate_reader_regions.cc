@@ -29,8 +29,20 @@
   denominator below is (p - f), so that is where it shows.
 
   Histogram names, as measureFakeRate.py:write_root writes them:
-    FR -> "FR_pT_eta_EWKcorr"   (EWK-subtracted and DY-reweighted)
+    FR -> "FR_pT_eta"           (raw data ratio, no subtraction)
+          "FR_pT_eta_EWK"       (prompt MC subtracted, no DY reweighting)
+          "FR_pT_eta_EWKcorr"   (EWK-subtracted and DY-reweighted)
     PR -> "h_Ele_signal_pt_eta_bin" / "h_Muon_signal_pt_eta_bin"
+
+  Which of the three FR variants to read is the `fr_histo` argument, because
+  the difference between them is not a detail. The subtraction removes the
+  prompt MC from both levels; EWKcorr then rescales the subtracted MC by two
+  DY scale factors, one for tight and one for loose, and those two differ
+  (0.80 vs 0.85 for electrons, 0.836 vs 0.896 for muons). Above ~35 GeV the
+  prompt MC is 84-102% of the tight data in the same-sign regions, so the
+  numerator is a small residual of two large numbers and that 5-point
+  asymmetry multiplies the rate by 1.3 to 4.5. Default stays EWKcorr so an
+  existing configuration reads what it always did.
 
   The maps are binned in pT and *signed* eta (measureFakeRate.py:26), so this
   reader looks them up with signed eta. The old fake_rate_reader_class.cc used
@@ -42,10 +54,24 @@
     mode = "auto" : the region the event actually is in -- 1 lepton reads the
                     1l maps, 2 leptons read <pair>_lep<i> with the pair from
                     the two flavours and <i> the lepton's own slot.
-    mode = "lep1" : always the lep1 maps (for the alternative sample).
+    mode = "lep0" : always the lep0 maps, whichever slot the lepton is in.
+    mode = "lep1" : always the lep1 maps.
     mode = "1l"   : always the 1l maps (FR only: there is no 1l prompt rate,
                     so the prompt rate still comes from the lep0 same-flavour
                     map).
+
+  `pool_ss` chooses WHICH two-lepton maps the modes above read. False is the
+  historical behaviour, one map per flavour pair (ee / mumu / emu). True reads
+  the pooled <tag>FR_ss_lep<i> maps, which measureFakeRate.py writes with
+  --pool-ss as the exact union of the two same-sign regions. Pooling trades
+  the pair dependence -- which the measurement found to be real and large on
+  the trailing lepton -- for the statistics of both regions together; it is a
+  choice about which systematic to carry, not an improvement, and the two are
+  meant to be run against each other.
+
+  The prompt rate is NOT pooled and cannot be: it is measured on the Z peak,
+  which is same-flavour by construction, so there is no emu and no ss map.
+  With pool_ss a lepton therefore reads a pooled f against a same-flavour p.
 
   The weight is the matrix method, written as one signed coefficient per
   lepton so that it holds for any multiplicity:
@@ -90,7 +116,10 @@ public:
                            TString mode    = "auto",
                            TString kind    = "nominal",
                            float   fr_pt_max = -1.,
-                           bool    prompt_one = false);
+                           bool    prompt_one = false,
+                           bool    pool_ss    = false,
+                           TString fr_histo   = "FR_pT_eta_EWKcorr",
+                           float   w_max      = -1.);
 
   float operator()(ROOT::VecOps::RVec<int>   Lepton_pdgId,
                    ROOT::VecOps::RVec<float> Lepton_pt,
@@ -109,6 +138,7 @@ private:
   TString mode_;
   TString kind_;
   float   fr_pt_max_;
+  float   w_max_;
 
   // Force p = 1 for every lepton, which is the assumption that reduces the
   // matrix method to the plain fake-rate method: w_TT vanishes identically,
@@ -116,6 +146,10 @@ private:
   // diagnostic, not a correction -- the measured p is 0.85-0.93, not 1 --
   // and it exists to tell a sick p apart from a sick f.
   bool    prompt_one_;
+
+  // Read the pooled same-sign maps instead of the per-pair ones. See the
+  // header comment: it is a different map set, not a different formula.
+  bool    pool_ss_;
 
   void load(const std::string& key, TString path, TString histo);
 
@@ -139,10 +173,13 @@ fake_rate_reader_regions::fake_rate_reader_regions(TString base,
                                                    TString mode,
                                                    TString kind,
                                                    float   fr_pt_max,
-                                                   bool    prompt_one)
+                                                   bool    prompt_one,
+                                                   bool    pool_ss,
+                                                   TString fr_histo,
+                                                   float   w_max)
   : maps_(std::make_shared<std::map<std::string, std::shared_ptr<TH2F>>>()),
-    mode_(mode), kind_(kind), fr_pt_max_(fr_pt_max),
-    prompt_one_(prompt_one) {
+    mode_(mode), kind_(kind), fr_pt_max_(fr_pt_max), w_max_(w_max),
+    prompt_one_(prompt_one), pool_ss_(pool_ss) {
 
   std::cout << "fake_rate_reader_regions: base " << base
             << " year " << year
@@ -152,9 +189,11 @@ fake_rate_reader_regions::fake_rate_reader_regions(TString base,
             << " jetcat " << (jetcat == "" ? TString("-") : jetcat)
             << " mode " << mode
             << " kind " << kind
+            << " FR histo " << fr_histo
+            << (pool_ss ? " pooled ss maps" : " per-pair maps")
             << (prompt_one ? " PROMPT RATE FORCED TO 1" : "") << std::endl;
 
-  if (mode != "auto" && mode != "lep1" && mode != "1l")
+  if (mode != "auto" && mode != "lep0" && mode != "lep1" && mode != "1l")
     std::cout << "fake_rate_reader_regions: unknown mode '" << mode
               << "', falling back to the event's own region" << std::endl;
 
@@ -164,8 +203,6 @@ fake_rate_reader_regions::fake_rate_reader_regions(TString base,
   // Everything is opened here, once, rather than on first use: the lookup runs
   // inside the event loop, where opening a file on several threads at once is
   // not safe and a miss would be silent.
-  const TString fr_histo = "FR_pT_eta_EWKcorr";
-
   // The two category axes join into one file-name suffix here and nowhere
   // else, so adding a third axis is one line.
   const TString cat = (jetcat == "") ? bcat : bcat + "_" + jetcat;
@@ -183,6 +220,15 @@ fake_rate_reader_regions::fake_rate_reader_regions(TString base,
          muon_dir + "MuonFR_mumu_" + slot + "_" + cat + ".root", fr_histo);
     load(Form("FR_mu_emu_%s", slot.Data()),
          muon_dir + "MuonFR_emu_"  + slot + "_" + cat + ".root", fr_histo);
+
+    // Only when asked: a run without --pool-ss does not write these, and
+    // load() would print a miss for every one of them.
+    if (pool_ss) {
+      load(Form("FR_ele_ss_%s", slot.Data()),
+           ele_dir  + "EleFR_ss_"  + slot + "_" + cat + ".root", fr_histo);
+      load(Form("FR_mu_ss_%s", slot.Data()),
+           muon_dir + "MuonFR_ss_" + slot + "_" + cat + ".root", fr_histo);
+    }
 
     load(Form("PR_ele_%s", slot.Data()),
          ele_dir  + "ElePR_ee_"    + slot + ".root", "h_Ele_signal_pt_eta_bin");
@@ -289,7 +335,9 @@ float fake_rate_reader_regions::operator()(
     // Which slot this lepton reads. "lep1" forces the subleading map, "1l"
     // has no slots at all, and otherwise it is the lepton's own position --
     // capped at 1, which is as far as the maps go.
-    const unsigned int slot = (mode_ == "lep1") ? 1u : std::min(i, 1u);
+    const unsigned int slot = (mode_ == "lep1") ? 1u
+                            : (mode_ == "lep0") ? 0u
+                            : std::min(i, 1u);
 
     // Which region. With one lepton there is no pair to form; with more, the
     // pair is this lepton's flavour against the other leading one, which for
@@ -299,7 +347,9 @@ float fake_rate_reader_regions::operator()(
       fr_key = "FR_" + flav + "_1l";
     } else {
       const unsigned int partner = (i == 0) ? 1u : 0u;
-      const std::string pair = pair_of(Lepton_pdgId[i], Lepton_pdgId[partner]);
+      const std::string pair =
+          pool_ss_ ? std::string("ss")
+                   : pair_of(Lepton_pdgId[i], Lepton_pdgId[partner]);
       fr_key = "FR_" + flav + "_" + pair + "_lep" + std::to_string(slot);
     }
 
@@ -354,6 +404,27 @@ float fake_rate_reader_regions::operator()(
     for (unsigned int i = 0; i < n; ++i)
       term *= (mask >> i & 1u) ? F[i] : P[i];
     weight += term;
+  }
+
+  // Clip del peso complessivo.
+  //
+  // Serve perche' ogni coefficiente ha (p - f) al denominatore: quando la
+  // fake rate misurata si avvicina al prompt rate il peso esplode, e un
+  // singolo evento puo' valere 100 o piu'. Misurato sulle mappe di
+  // 2024_v17_shapes in ee: mediana |w| ~ 0.05-0.9, p90 ~ 1.4, e poi una coda
+  // fino a 279 prodotta per intero dai bin con p - f < 0.08. Per confronto,
+  // con le mappe dell'AN-24-128 nessun peso supera 0.37, perche' li' f non
+  // passa 0.25 e il polo resta lontano.
+  //
+  // E' una pezza, non una cura: satura invece di azzerare, cosi' il segno e
+  // parte del contributo restano, ma un peso saturato resta un peso
+  // sbagliato. La cura e' una mappa in cui f non arriva addosso a p.
+  //
+  // w_max <= 0 disattiva il clip, che e' il default: una configurazione che
+  // non lo chiede si comporta come prima.
+  if (w_max_ > 0.) {
+    if (weight >  w_max_) weight =  w_max_;
+    if (weight < -w_max_) weight = -w_max_;
   }
 
   return static_cast<float>(weight);

@@ -143,6 +143,23 @@ aliases['zstar_max'] = {
 }
 
 # ------------------------------------------------
+# Zeppenfeld del sistema di bosoni
+# z*_VV = |eta_VV - (eta_j1+eta_j2)/2| / delta_eta_jj
+# con VV = l1 + l2 + MET, e la MET presa come 4-vettore di massa nulla e
+# momento longitudinale nullo (il sistema VV non e' ricostruibile, due
+# neutrini). E' questo il taglio delle regioni; zstar_max resta definito
+# perche' e' uno degli ingressi della rete.
+# ------------------------------------------------
+aliases['zstar_VV'] = {
+    'function' : 'computeZstarVV',
+    'variables': ['SelLep_pt', 'SelLep_eta', 'SelLep_phi',
+                  '(float)PuppiMET_pt', '(float)PuppiMET_phi',
+                  'CleanJet_eta'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+
+# ------------------------------------------------
 # WZ variables (3 leptons, exactly)
 # computeWZvars returns:
 #   [0] mll_Z   [1] mlll   [2] idx_W   [3] category
@@ -364,15 +381,18 @@ btagging_SFs = {
 }
 
 # Algorithm and WP selection
-bAlgo = 'DeepFlavB' # ['DeepFlavB','RobustParTAK4B','PNetB'] 
-WP    = 'loose'     # ['loose','medium','tight','xtight','xxtight']
+# Il b-tag di questo anno: PNetB medium. Gli anni 2024/2025/2026 usano
+# UParT medium; qui UParT non c'e' (il tagger e' quello prodotto
+# nell'anno), e le mappe di efficienza esistono per 2022EE.
+bAlgo = 'PNetB'
+WP    = 'medium'    # ['loose','medium','tight','xtight','xxtight']
 
 # Access information from dictionaries
 bWP   = btagging_WPs[bAlgo][WP]
 bSF   = btagging_SFs[bAlgo]
 
-WP_eval = 'L' # ['L', 'M', 'T', 'XT', 'XXT']
-tagger = 'deepJet' # ['deepJet', 'particleNet', 'robustParticleTransformer']
+WP_eval = 'M' # ['L', 'M', 'T', 'XT', 'XXT']
+tagger = 'particleNet'
 
 #################
 ### B-tagging ###
@@ -505,3 +525,1019 @@ for _tag, _flav, _wp in [('Ele', 'ele', eleWP), ('Mu', 'mu', muWP)]:
 #   'samples': ALL
 # }
 
+
+
+###############################################################################
+#                                                                             #
+#  DNN training block (branch DNNTraining)                                    #
+#                                                                             #
+#  Everything below exists only to be dumped by snapshot.py into the flat      #
+#  ntuple the polarisation classifier is trained on. Nothing here is used by    #
+#  cuts.py, variables.py or nuisances.py, so mkShapes is unaffected: the        #
+#  aliases are Define()d and never read.                                        #
+#                                                                             #
+#  Two rules the rest of this file already follows, repeated because they bite  #
+#  hardest here:                                                                #
+#                                                                             #
+#  1. Aliases are emitted in *insertion order* with no topological sort         #
+#     (analysisFactory._build_aliases_ordered). This block is appended last, so  #
+#     it may use anything above it; inside it, order matters.                    #
+#                                                                             #
+#  2. An alias whose 'expr' touches a branch the sample does not have fails at   #
+#     Define() time and kills the job -- it is NOT silently dropped the way a    #
+#     missing *dump* column is. So every gen-level alias is restricted to `mc`   #
+#     and every LHE one to `lhesamples`.                                         #
+#                                                                             #
+###############################################################################
+
+# ------------------------------------------------
+# Scalar lepton kinematics
+#
+# SelLep_* are the pT-ordered leptons above 10 GeV (see the top of this file).
+# The DNN wants a fixed-width flat row, not a jagged array, so each lepton is
+# unrolled into scalars (l3 and l4 further down, for the 3l and 4l branches of
+# DNN_dump). The guards return a sentinel rather than reading out of range:
+# DNN_dump admits 2, 3 and 4 leptons, and these aliases are defined for every
+# event the supercut lets through, whether it ends up in the file or not.
+# ------------------------------------------------
+for _i, _l in ((0, 'l1'), (1, 'l2')):
+    aliases['dnn_%s_pt' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_pt[%d] : -1.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_eta' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_eta[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_phi' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_phi[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_pdgId' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_pdgId[%d] : 0' % (_i, _i),
+        'samples': ALL
+    }
+
+# Charge of the same-sign pair. The LL fraction is not charge symmetric at the
+# LHC (W+W+ and W-W- have different parton luminosities and different
+# longitudinal fractions), so this is a genuine input, not bookkeeping.
+aliases['dnn_lep_charge'] = {
+    'expr': 'nLepSel > 0 ? (SelLep_pdgId[0] > 0 ? -1 : 1) : 0',
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# The dilepton system
+#
+# dphill and detall are the classic LL discriminants in SSWW: the longitudinal
+# W pair gives leptons that are closer in the transverse plane and more
+# central, because the decay of a longitudinal W pushes the charged lepton
+# along the W direction rather than against it.
+# ------------------------------------------------
+aliases['dnn_ptll'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)sqrt(pow(SelLep_pt[0]*cos(SelLep_phi[0]) + SelLep_pt[1]*cos(SelLep_phi[1]), 2)'
+             '             + pow(SelLep_pt[0]*sin(SelLep_phi[0]) + SelLep_pt[1]*sin(SelLep_phi[1]), 2))'
+             ' : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_dphill'] = {
+    'expr': 'nLepSel > 1 ? (float)abs(ROOT::VecOps::DeltaPhi(SelLep_phi[0], SelLep_phi[1])) : -1.f',
+    'samples': ALL
+}
+aliases['dnn_detall'] = {
+    'expr': 'nLepSel > 1 ? (float)abs(SelLep_eta[0] - SelLep_eta[1]) : -1.f',
+    'samples': ALL
+}
+aliases['dnn_drll'] = {
+    'expr': 'nLepSel > 1 ? (float)sqrt(pow(dnn_detall, 2) + pow(dnn_dphill, 2)) : -1.f',
+    'samples': ALL
+}
+aliases['dnn_etall'] = {
+    'expr': 'nLepSel > 1 ? (float)(SelLep_eta[0] + SelLep_eta[1]) / 2.f : -99.f',
+    'samples': ALL
+}
+# pT asymmetry of the pair. For a longitudinal pair the two leptons share the
+# energy more evenly than for a transverse one.
+aliases['dnn_ptAsymll'] = {
+    'expr': ('nLepSel > 1 && (SelLep_pt[0] + SelLep_pt[1]) > 0.f'
+             ' ? (float)(SelLep_pt[0] - SelLep_pt[1]) / (SelLep_pt[0] + SelLep_pt[1])'
+             ' : -9.f'),
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# MET and the transverse WW system
+#
+# The two neutrinos are not separable from PuppiMET alone; the DNN gets the
+# transverse projections and the full lepton kinematics and may learn whatever
+# of the longitudinal information survives. Stage 3 (the neutrino solving) is
+# done offline in python from exactly these branches plus dnn_l{1,2}_*, which
+# is why MET is dumped as px/py as well as pt/phi -- no trigonometry needed on
+# the python side and no ambiguity about the phi convention.
+# ------------------------------------------------
+aliases['dnn_met_px'] = {'expr': '(float)(PuppiMET_pt * cos(PuppiMET_phi))', 'samples': ALL}
+aliases['dnn_met_py'] = {'expr': '(float)(PuppiMET_pt * sin(PuppiMET_phi))', 'samples': ALL}
+
+aliases['dnn_dphi_llMET'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)abs(ROOT::VecOps::DeltaPhi('
+             '     (float)atan2(SelLep_pt[0]*sin(SelLep_phi[0]) + SelLep_pt[1]*sin(SelLep_phi[1]),'
+             '                  SelLep_pt[0]*cos(SelLep_phi[0]) + SelLep_pt[1]*cos(SelLep_phi[1])),'
+             '     (float)PuppiMET_phi))'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# mT of the whole WW system, treating the dilepton as one visible object.
+aliases['dnn_mTww'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)sqrt(2.f * dnn_ptll * PuppiMET_pt * (1.f - cos(dnn_dphi_llMET)))'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# Smallest dphi between MET and any jet above 20 GeV: separates a real
+# neutrino from jet mismeasurement, which is what the nonprompt background
+# looks like at low MET.
+aliases['dnn_mindphi_METjet'] = {
+    'expr': ('Sum(CleanJet_pt > 20.f) > 0'
+             ' ? (float)ROOT::VecOps::Min('
+             '     abs(ROOT::VecOps::DeltaPhi(CleanJet_phi[CleanJet_pt > 20.f], (float)PuppiMET_phi)))'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# The VBS tagging jets
+#
+# CleanJet_* is pT ordered, and the supercut already requires two jets above
+# 50 GeV, so j1/j2 are the tagging pair by the analysis definition. The
+# *leading-mjj* pair would be a different choice; it is not made here, because
+# changing it must not mean re-running the jobs -- CleanJet_* is dumped whole
+# below so the alternative pairing can be built offline.
+# ------------------------------------------------
+for _i, _j in ((0, 'j1'), (1, 'j2'), (2, 'j3')):
+    aliases['dnn_%s_pt' % _j] = {
+        'expr': 'CleanJet_pt.size() > %d ? CleanJet_pt[%d] : -1.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_eta' % _j] = {
+        'expr': 'CleanJet_eta.size() > %d ? CleanJet_eta[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_phi' % _j] = {
+        'expr': 'CleanJet_phi.size() > %d ? CleanJet_phi[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_mass' % _j] = {
+        'expr': ('CleanJet_pt.size() > %d'
+                 ' ? Take(Jet_mass, CleanJet_jetIdx, -1.f)[%d] : -1.f' % (_i, _i)),
+        'samples': ALL
+    }
+
+aliases['dnn_dphijj'] = {
+    'expr': ('CleanJet_pt.size() > 1'
+             ' ? (float)abs(ROOT::VecOps::DeltaPhi(CleanJet_phi[0], CleanJet_phi[1])) : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_drjj'] = {
+    'expr': ('CleanJet_pt.size() > 1'
+             ' ? (float)sqrt(pow(CleanJet_eta[0] - CleanJet_eta[1], 2) + pow(dnn_dphijj, 2)) : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_ptjj'] = {
+    'expr': ('CleanJet_pt.size() > 1'
+             ' ? (float)sqrt(pow(CleanJet_pt[0]*cos(CleanJet_phi[0]) + CleanJet_pt[1]*cos(CleanJet_phi[1]), 2)'
+             '             + pow(CleanJet_pt[0]*sin(CleanJet_phi[0]) + CleanJet_pt[1]*sin(CleanJet_phi[1]), 2))'
+             ' : -1.f'),
+    'samples': ALL
+}
+# Sign of eta_j1 * eta_j2: VBS puts the two tagging jets in opposite
+# hemispheres, QCD-induced production does not.
+aliases['dnn_etaProdjj'] = {
+    'expr': 'CleanJet_pt.size() > 1 ? (float)(CleanJet_eta[0] * CleanJet_eta[1]) : -99.f',
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# Zeppenfeld / centrality
+#
+# zstar_max is already defined above (the analysis cut variable). These are the
+# per-object versions the DNN can use without the max() collapsing them, plus
+# the Zeppenfeld of a third jet, which is the central-jet-veto information in
+# continuous form.
+# ------------------------------------------------
+aliases['dnn_zepp_l1'] = {
+    'expr': ('nLepSel > 0 && CleanJet_pt.size() > 1 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(SelLep_eta[0] - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_zepp_l2'] = {
+    'expr': ('nLepSel > 1 && CleanJet_pt.size() > 1 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(SelLep_eta[1] - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_zepp_ll'] = {
+    'expr': ('nLepSel > 1 && CleanJet_pt.size() > 1 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(dnn_etall - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+aliases['dnn_zepp_j3'] = {
+    'expr': ('CleanJet_pt.size() > 2 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(CleanJet_eta[2] - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+# R_pT: the standard VBS balance variable.
+aliases['dnn_Rpt'] = {
+    'expr': ('nLepSel > 1 && CleanJet_pt.size() > 1'
+             ' ? (float)(SelLep_pt[0]*SelLep_pt[1]) / (float)(CleanJet_pt[0]*CleanJet_pt[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# Hadronic activity and b tagging
+#
+# bVeto / bReq are booleans above; the DNN gets the counts instead, so the
+# working point stays changeable downstream.
+# ------------------------------------------------
+for _thr in (20, 30, 50):
+    aliases['dnn_njet%d' % _thr] = {
+        'expr': 'Sum(CleanJet_pt > %d.f && abs(CleanJet_eta) < 5.0)' % _thr,
+        'samples': ALL
+    }
+aliases['dnn_ht_jets'] = {
+    'expr': 'Sum(CleanJet_pt[CleanJet_pt > 20.f && abs(CleanJet_eta) < 5.0])',
+    'samples': ALL
+}
+aliases['dnn_nbjet'] = {
+    'expr': (f'Sum(CleanJet_pt > 20. && abs(CleanJet_eta) < 2.5'
+             f' && Take(Jet_btag{bAlgo}, CleanJet_jetIdx, -999.f) > {bWP})'),
+    'samples': ALL
+}
+# The largest b-tag discriminant among the central jets, so the WP itself can
+# be moved offline rather than being frozen into the ntuple.
+aliases['dnn_maxbtag'] = {
+    'expr': (f'Sum(CleanJet_pt > 20. && abs(CleanJet_eta) < 2.5) > 0'
+             f' ? (float)ROOT::VecOps::Max('
+             f'     Take(Jet_btag{bAlgo}, CleanJet_jetIdx, -999.f)'
+             f'     [CleanJet_pt > 20. && abs(CleanJet_eta) < 2.5])'
+             f' : -1.f'),
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# B-TAGGER SCAN -- 2022EE only
+#
+# The point of this year's dump is to decide which tagger and which working
+# point the b veto should use. Three things are needed for that, and they are
+# NOT equally cheap, which is what fixes the shape of this block:
+#
+# 1. THE DISCRIMINANTS ARE FREE. Jet_btagDeepFlavB, Jet_btagRobustParTAK4B and
+#    Jet_btagPNetB are branches of the same input file; snapshot.py dumps all
+#    three whole. With CleanJet_pt / _eta / _jetIdx, any count at any threshold
+#    is then an offline one-liner, so no choice of WP is frozen into the tree.
+#
+# 2. THE COUNTS ARE CHEAP, SO THE COMMON ONES ARE PRE-COOKED. One count and one
+#    boolean veto per (tagger, WP), three WPs each: an int and a bool per
+#    combination, i.e. ~15 B/event for the nine of them. Redundant with point 1
+#    on purpose -- it is the difference between a scan that is a groupby and a
+#    scan that is a rewrite of the selection.
+#
+# 3. THE SCALE FACTORS ARE NOT REPRODUCIBLE OFFLINE, and this is the whole
+#    reason the b-tag efficiency maps had to be measured for every WP first.
+#    btagSF{bc,light} is the method-1a event weight
+#        prod_(tagged) SF_i * prod_(untagged) (1 - eff_i*SF_i)/(1 - eff_i)
+#    which needs correctionlib from cvmfs AND our own efficiency map, both of
+#    which live inside the job. In a b-VETOED event the tagged product is
+#    empty, so 100% of the weight comes from eff: the choice of tagger and WP
+#    moves the weight through a map that only exists in C++. There is no way
+#    to redo it from the tree.
+#
+#    So the weight is dumped per combination, nominal only: comparing taggers
+#    needs the central weight, and the up/down shifts are a property of the
+#    combination that gets chosen, to be dumped in a second pass once it is.
+#
+# WPs: loose, medium, xxtight. Not tight / xtight -- loose and medium are the
+# plausible veto points, xxtight is the opposite end of the lever (b-eff 46-50%
+# instead of 94%) and says how much of the top rejection is actually bought by
+# tightening. The two intermediate points would interpolate between numbers we
+# already have.
+#
+# The map file names are exactly what utils/btagEff/bTagEff.cc wrote, and all
+# 15 (tagger, WP) maps for 2022EE exist. A combination whose map is missing is
+# NOT a silent zero: btagSF{bc,light} aborts the job on a map it cannot open.
+#
+# WP_eval vs WP: the C++ helper does not use the thresholds in btagging_WPs at
+# all -- it asks correctionlib for the threshold of the WP named by its
+# WP_eval argument (<tagger>_wp_values). The two tables therefore have to agree
+# on what "loose" means, and the single-letter codes below are the mapping.
+#
+# NOT VERIFIED HERE: that the 2022EE BTV json carries XT/XXT for all three
+# taggers. It is on cvmfs, which this machine cannot see. If a WP is absent,
+# correctionlib throws when the global instance is constructed, i.e. the job
+# dies at startup with a correctionlib message naming the key -- loud, not
+# silent, and cured by dropping 'xxtight' from dnn_btag_wps below.
+# ------------------------------------------------
+dnn_btag_algos = ['DeepFlavB', 'RobustParTAK4B', 'PNetB']
+dnn_btag_wps   = ['loose', 'medium', 'xxtight']
+
+# btagging_WPs key -> the code correctionlib uses in <tagger>_wp_values
+_dnn_wp_eval = {'loose'  : 'L',  'medium': 'M', 'tight': 'T',
+                'xtight' : 'XT', 'xxtight': 'XXT'}
+
+# Jet_btag<algo> branch suffix -> the correctionlib CorrectionSet name.
+# These are the three listed next to `tagger` above; btagging_SFs is a
+# different naming (deepjet / partTransformer / partNet) used for nuisance
+# labels, and feeding those to cset->at() would raise a missing-key.
+_dnn_corr_tagger = {'DeepFlavB'      : 'deepJet',
+                    'RobustParTAK4B' : 'robustParticleTransformer',
+                    'PNetB'          : 'particleNet'}
+
+for _algo in dnn_btag_algos:
+    # Per-jet and maximum discriminant among the central jets, one triplet per
+    # tagger. dnnJetBtag takes the discriminant array as an argument, so the
+    # same compiled helper serves all three; -9999 means "no central jet",
+    # which for a VBS event is information and not a defect.
+    aliases['dnn_btagsum_%s' % _algo] = {
+        'function' : 'dnnJetBtag',
+        'variables': ['CleanJet_jetIdx', 'Jet_btag%s' % _algo,
+                      'CleanJet_pt', 'CleanJet_eta'],
+        'external' : '../utils/macros/VBS_functions.cpp',
+        'samples'  : ALL
+    }
+    for _k, _n in ((0, 'j1'), (1, 'j2'), (2, 'max')):
+        aliases['dnn_btag_%s_%s' % (_n, _algo)] = {
+            'expr': 'dnn_btagsum_%s[%d]' % (_algo, _k),
+            'samples': ALL
+        }
+
+    for _wp in dnn_btag_wps:
+        _thr = btagging_WPs[_algo][_wp]
+        aliases['dnn_nbjet_%s_%s' % (_algo, _wp)] = {
+            'expr': ('Sum(CleanJet_pt > 20. && abs(CleanJet_eta) < 2.5'
+                     ' && Take(Jet_btag%s, CleanJet_jetIdx, -999.f) > %s)'
+                     % (_algo, _thr)),
+            'samples': ALL
+        }
+        aliases['dnn_bveto_%s_%s' % (_algo, _wp)] = {
+            'expr': 'dnn_nbjet_%s_%s == 0' % (_algo, _wp),
+            'samples': ALL
+        }
+
+# The scale factors. One global instance per (flavour, tagger, WP): every
+# configuration argument is a constructor argument, so operator() takes only
+# columns and the typed Define() can be used -- the same pattern as the
+# analysis btagSF above, and the reason none of these can be an 'expr'.
+#
+# The (DeepFlavB, loose) pair duplicates the analysis btagSFbc / btagSFlight
+# on purpose: the scan is uniform, the duplicate costs one more map read at
+# startup, and having it under the same naming as the other eight means the
+# comparison offline is a loop and not a special case.
+for _algo in dnn_btag_algos:
+    for _wp in dnn_btag_wps:
+        _map = (f'{btagmaps}/{eff_map_year}/bTagEff_{eff_map_year}'
+                f'_ttbar_{_algo}_{_wp}.root')
+        for _flavour in ('bc', 'light'):
+            _name = f'dnn_btagSF{_flavour}_{_algo}_{_wp}'
+            aliases[_name] = {
+                'external'     : f'{macros}evaluate_btagSF{_flavour}.cc',
+                'linesToGlobal': [
+                    f'btagSF{_flavour} {_name}_inst("{_map}", "{year}", '
+                    f'"{_dnn_wp_eval[_wp]}", "central", '
+                    f'"{_dnn_corr_tagger[_algo]}", "{eff_map_year}");'
+                ],
+                'function'     : f'{_name}_inst',
+                # Same casts as the analysis instance: nCleanJet is Int_t and
+                # Jet_hadronFlavour is UChar_t, and the typed Define() never
+                # converts on its own.
+                'variables'    : ['CleanJet_pt', 'CleanJet_eta',
+                                  'CleanJet_jetIdx',
+                                  '(unsigned int)nCleanJet',
+                                  'ROOT::VecOps::RVec<int>(Jet_hadronFlavour)',
+                                  f'Jet_btag{_algo}'],
+                'samples'      : mc,
+            }
+
+# ------------------------------------------------
+# Lepton-jet geometry
+#
+# dr_lj / m_lj above give the four (lepton, jet) combinations as arrays; these
+# are the two that matter for the nonprompt background, as scalars.
+# ------------------------------------------------
+aliases['dnn_drl1j_min'] = {
+    'expr': 'nLepSel > 0 && CleanJet_pt.size() > 1 ? (float)std::min(dr_lj[0], dr_lj[1]) : -1.f',
+    'samples': ALL
+}
+aliases['dnn_drl2j_min'] = {
+    'expr': 'nLepSel > 1 && CleanJet_pt.size() > 1 ? (float)std::min(dr_lj[2], dr_lj[3]) : -1.f',
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# Weight decomposition -- the INFERNO ingredients
+#
+# my_sample_weight (added automatically by mkSnapshot) is the product of
+# everything. INFERNO needs the *factors* separately, because the loss has to
+# re-weight an event under a shifted nuisance without re-running the jobs: a
+# single collapsed number cannot be un-multiplied. Each factor below is dumped
+# as its own branch so the varied weight is
+#     w_shifted = my_sample_weight / f_nominal * f_shifted
+# computed in python.
+#
+# The btagSF*_{up,down}_{correlated,uncorrelated} aliases already exist above,
+# built from `shifts_needed`; they are simply listed in snapshot.py. If a
+# nuisance is wanted that is not in `shifts_needed`, add the shift there first
+# or the alias will not exist and the column will be silently dropped from the
+# dump (see snapshot.py).
+# ------------------------------------------------
+aliases['dnn_w_xs']     = {'expr': 'XSWeight',    'samples': mc}
+aliases['dnn_w_sf']     = {'expr': 'SFweight',    'samples': mc}
+aliases['dnn_w_lepsf']  = {'expr': 'LepWPSFN',    'samples': mc}
+aliases['dnn_w_lepcut'] = {'expr': 'LepWPCutN',   'samples': ALL}
+aliases['dnn_w_glob']   = {'expr': 'SFweightNl',  'samples': mc}
+aliases['dnn_w_match']  = {'expr': 'PromptGenLepMatchN', 'samples': mc}
+
+# ------------------------------------------------
+# Gen-level truth for the polarisation target
+#
+# Stages 0 and 1 do not need any of this: the LL / TL / TT label is the *sample*
+# the event came from (VBS_SSWW_WWCM_LL / _TL / _TT), and the sample name is in
+# the output file name, not in the tree -- see snapshot.py.
+#
+# Stage 3 does need it: reconstructing the W decay and checking the
+# reconstruction against truth requires the gen W bosons and the gen leptons.
+# LHEPart_* is the cheapest handle (a handful of entries, the hard-process
+# final state) and is enough to build both W four-momenta and cos(theta*).
+#
+# UNVERIFIED: no file was opened to confirm these branches survive the latino
+# skim. Check before submitting -- see the recipe at the bottom of snapshot.py.
+# A missing branch here is harmless (the dump drops unknown columns silently)
+# but it means stage 3 has no truth, which you would only find out much later.
+# ------------------------------------------------
+# No alias is defined over LHEPart_*: an alias touching a branch that is not
+# there is a crash, while a *dump column* that is not there is silently
+# dropped. So the LHE block is listed as raw branch names in snapshot.py,
+# which fails soft, and the four-vector algebra is done offline in python.
+
+# ------------------------------------------------
+# Third and fourth lepton, as scalars
+#
+# The dump region DNN_dump is the union of the 2l, 3l and 4l branches, so the
+# flat row has to be wide enough for four leptons. Events with fewer get the
+# sentinel, which is what tells the loader to mask these columns rather than
+# treat -1 as a measurement.
+# ------------------------------------------------
+for _i, _l in ((2, 'l3'), (3, 'l4')):
+    aliases['dnn_%s_pt' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_pt[%d] : -1.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_eta' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_eta[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_phi' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_phi[%d] : -99.f' % (_i, _i),
+        'samples': ALL
+    }
+    aliases['dnn_%s_pdgId' % _l] = {
+        'expr': 'nLepSel > %d ? SelLep_pdgId[%d] : 0' % (_i, _i),
+        'samples': ALL
+    }
+
+# ------------------------------------------------
+# Angular variables
+#
+# The observable the measurement is defined by is cos(theta*), the polar
+# angle of the charged lepton in its own W rest frame against the W flight
+# direction. It is NOT here, and not by oversight: two neutrinos are six
+# unknowns, MET and the two m(l nu) = m_W give four constraints, so what is
+# left is a two-parameter family and not a discrete ambiguity. Closing it is
+# a prescription; the prescription stays offline, where changing it costs a
+# re-read and not a resubmission, and the ingredients (both leptons, MET as
+# px/py) are dumped for it.
+#
+# This is also what the field does. The ATLAS same-sign WW polarisation
+# analysis, arXiv:2503.11317, reconstructs no neutrino and uses no
+# cos(theta*): its DNN inputs are transverse masses, dphi, deta, dR, dy, the
+# Zeppenfeld variables and the jet/lepton kinematics. Everything in their
+# Table 2 is in this file, and the three they have that were missing --
+# dphi(j, l1), dphi(MET, l), the projected mTo and the rapidity gap dyjj --
+# are added below.
+#
+# cosThetaCS and cosThetaHel are ONE number each, for the pair, not one per
+# lepton: in the rest frame of (l1 + l2) the two momenta are exactly back to
+# back, so the subleading lepton gives exactly minus the leading one and a
+# second branch would carry no information. Take |cos| if an ordering-
+# independent variable is wanted.
+# ------------------------------------------------
+aliases['lep_angles'] = {
+    'function' : 'computeLeptonAngles',
+    'variables': ['SelLep_pt', 'SelLep_eta', 'SelLep_phi', 'SelLep_pdgId'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+aliases['dnn_cosThetaCS']  = {'expr': 'lep_angles[0]', 'samples': ALL}
+aliases['dnn_cosThetaHel'] = {'expr': 'lep_angles[1]', 'samples': ALL}
+
+# Rapidity gap of the tagging jets. detajj (pseudorapidity) is what the
+# analysis regions cut on and it stays; this is what the ATLAS DNN uses, and
+# for a massive jet the two are not the same.
+aliases['dnn_dyjj'] = {
+    'function' : 'deltaYjj',
+    'variables': ['CleanJet_pt', 'CleanJet_eta',
+                  'Take(Jet_mass, CleanJet_jetIdx, 0.f)'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+
+# dphi between each tagging jet and the leading lepton, and between MET and
+# each lepton. ATLAS Table 2 keeps these separately from the dR and the
+# Zeppenfeld variables because they carry the azimuthal correlation that the
+# rapidity-based ones integrate over.
+for _n, _i in (('j1', 0), ('j2', 1)):
+    aliases['dnn_dphi_%sl1' % _n] = {
+        'expr': ('CleanJet_pt.size() > %d && nLepSel > 0'
+                 ' ? (float)abs(ROOT::VecOps::DeltaPhi(CleanJet_phi[%d], SelLep_phi[0]))'
+                 ' : -1.f' % (_i, _i)),
+        'samples': ALL
+    }
+for _n, _i in (('l1', 0), ('l2', 1)):
+    aliases['dnn_dphi_MET%s' % _n] = {
+        'expr': ('nLepSel > %d'
+                 ' ? (float)abs(ROOT::VecOps::DeltaPhi(SelLep_phi[%d], (float)PuppiMET_phi))'
+                 ' : -1.f' % (_i, _i)),
+        'samples': ALL
+    }
+
+# Smallest dR between any selected lepton and any jet above 30 GeV. The
+# per-lepton versions (dnn_drl1j_min, dnn_drl2j_min) are over the two tagging
+# jets only; this one is over the whole jet collection, which is what catches
+# a lepton sitting inside a soft jet -- the nonprompt signature.
+aliases['dnn_drlj_min'] = {
+    'function' : 'minDeltaRLepJet',
+    'variables': ['SelLep_eta', 'SelLep_phi',
+                  'CleanJet_pt', 'CleanJet_eta', 'CleanJet_phi'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+
+# Projected / total transverse mass, ATLAS Table 2:
+#   mTo = sqrt( (ptl1 + ptl2 + MET)^2 - |ptvec_l1 + ptvec_l2 + METvec|^2 )
+# Distinct from dnn_mTww, which treats the dilepton as one visible object;
+# this one keeps the two leptons separate in the scalar term, so it responds
+# differently to a configuration where the leptons are back to back.
+aliases['dnn_vsum_px'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)(SelLep_pt[0]*cos(SelLep_phi[0]) + SelLep_pt[1]*cos(SelLep_phi[1])'
+             '           + PuppiMET_pt*cos(PuppiMET_phi))'
+             ' : -9999.f'),
+    'samples': ALL
+}
+aliases['dnn_vsum_py'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)(SelLep_pt[0]*sin(SelLep_phi[0]) + SelLep_pt[1]*sin(SelLep_phi[1])'
+             '           + PuppiMET_pt*sin(PuppiMET_phi))'
+             ' : -9999.f'),
+    'samples': ALL
+}
+aliases['dnn_mTo'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)sqrt(std::max(0.,'
+             '     pow((double)(SelLep_pt[0] + SelLep_pt[1] + PuppiMET_pt), 2)'
+             '   - pow((double)dnn_vsum_px, 2) - pow((double)dnn_vsum_py, 2)))'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+###############################################################################
+#                                                                             #
+#  is_<region> -- analysis-region membership, as branches                      #
+#                                                                             #
+#  mkSnapshot filters on ONE region per run (cut_to_dump), so DNN_dump is the   #
+#  union of everything in cuts.py and the regions themselves have to travel     #
+#  with the event. Each becomes a boolean column, so the signal region, the     #
+#  control regions and the validation regions are all carved out of the same    #
+#  files offline:                                                               #
+#                                                                             #
+#      sr = df[df.is_WW_SR]                                                     #
+#      cr = df[df.is_nonprompt_CR]                                              #
+#                                                                             #
+#  That is what stage 4 needs: a nuisance-aware likelihood has to hold the      #
+#  control regions that constrain its nuisances, and they must come from the    #
+#  same event sample as the signal region or the correlations are wrong.        #
+#                                                                             #
+#  The expressions are READ FROM `cuts`, not copied. load_config_files()        #
+#  exec's cuts.py before aliases.py and injects the resulting dict here         #
+#  (analysisFactory.py:61-63), so a region edited in cuts.py changes its flag    #
+#  with it and the two cannot drift apart. The same loop also unrolls           #
+#  'categories' into is_<region>_<category>, matching what mkShapes does to      #
+#  the region names, so the flags keep meaning the same thing if the flavour    #
+#  splits in cuts.py are ever uncommented.                                      #
+#                                                                             #
+#  DNN_dump itself is skipped: it is true by construction for every event in    #
+#  the file, so the column would carry no information.                          #
+#                                                                             #
+#  Ordering note: this block is last in aliases.py on purpose. Aliases are      #
+#  emitted in insertion order with no topological sort, and these expressions   #
+#  use zstar_max, mll_Z, pt_Z1, bVeto and the rest, every one of which is       #
+#  defined above.                                                               #
+#                                                                             #
+###############################################################################
+
+# -------- per-event key for the snapshot
+#
+# (run, luminosityBlock, event) is NOT unique in these samples -- measured 500
+# distinct triplets over 1500 rows on the signal, i.e. the event ids collide.
+# rdfentry_ is the entry index in the dataframe, which is what make_dataset.py
+# actually needs to match a varied tree back to the nominal one.
+#
+# Two properties that were checked rather than assumed:
+# - with multithreading and a TChain over several files it is the GLOBAL entry
+#   in the chain: 1500 distinct values over 1500 rows, no collisions.
+# - with Range() and IMT off (the era splitting) it reports the true entry of
+#   the file, not of the slice: Range(40, 80) gives 40..79, not 0..39, so two
+#   eras of the same file cannot collide.
+#
+# Scope: rdfentry_ is unique WITHIN A JOB. A sample whose input files are split
+# across jobs restarts the count in each one, so the key is
+# (output file path, dnn_entry) -- make_dataset.py already parses the file
+# path, so this is fine, but it is an implicit assumption. To make it explicit
+# in the data instead, mkSnapshot would have to emit
+#   .DefinePerSample("dnn_file_id",
+#        "(ULong64_t)std::hash<std::string>{}(rdfsampleinfo_.AsString())")
+# which is a framework change in latinoRDF, not something aliases.py can do
+# (DefinePerSample is not one of the alias kinds).
+#
+# Placed before the region flags below, which is also before any cut and before
+# the Range(): aliases are emitted in insertion order ahead of booking_logic.
+aliases['dnn_entry'] = {'expr': 'rdfentry_', 'samples': ALL}
+
+_dump_region = 'DNN_dump'
+
+for _cutName, _cut in cuts.items():
+    if _cutName == _dump_region:
+        continue
+    _expr = _cut['expr'] if isinstance(_cut, dict) else _cut
+    aliases['is_' + _cutName] = {'expr': '(' + _expr + ')', 'samples': ALL}
+    for _catName, _cat in (_cut.get('categories', {}) if isinstance(_cut, dict) else {}).items():
+        aliases['is_%s_%s' % (_cutName, _catName)] = {
+            'expr': '(' + _expr + ') && (' + _cat + ')',
+            'samples': ALL
+        }
+
+##########################################################################
+# La rete di polarizzazione
+#
+# Il modello a due stadi esportato dal progetto DNN (115x64x32, senza UParT,
+# allenato con il b-veto medium applicato): lo stadio 1 separa
+# segnale e fondo, lo stadio 2 separa LL/TL/TT. `dnn_reader_class.cc` legge il
+# file dei pesi -- preprocessing, strati densi, mediane di imputazione e la CDF
+# per lo srotolamento -- e non serve ne torch ne ONNX.
+#
+# PROVVISORIO: la rete e' allenata sul 2024 e viene usata su TUTTI gli anni.
+# Il blocco e' identico in ogni anno, anche nel file dei pesi. Due conseguenze
+# da tenere a mente leggendo i risultati:
+#
+#   - le soglie delle celle e la CDF dello srotolamento sono quelle del 2024,
+#     quindi nei bin degli altri anni il segnale non e' piatto per costruzione
+#     come lo e' nel 2024. I bin restano bin, il fit resta valido, ma la
+#     dichiarazione "n bin uniformi = n quantili" vale solo nel 2024.
+#
+# I 38 ingressi: quasi tutti sono rami del nanoAOD o espressioni di una riga.
+# Sono un sottoinsieme esatto dei 42 del modello precedente, nello stesso
+# ordine relativo: sono cadute le quattro che usavano il b-tag e la dyjj
+# (dnn_dyjj, dnn_j1/j2_btagUParTAK4B, dnn_btag_max20). Di conseguenza la rete
+# non guarda piu' nessuna variabile di b-tagging -- il b-veto e' nella
+# selezione, non fra gli ingressi -- e la differenza fra UParT (nanoAOD v15,
+# 2024/25/26) e PNetB (v12, 2022/23) non la tocca piu' in nessun modo. Vale
+# ancora che l'ordine conta: il reader legge il vettore per posizione.
+# Due NON si possono sostituire col ramo omonimo, perche' `dphill` e `dphijj`
+# del nanoAOD sono CON SEGNO mentre la rete ha visto il valore assoluto: da qui
+# i due alias `abs*` qui sotto, che sono quantita' nuove, non duplicati.
+#
+# SENTINELLE. Una sentinella non e' un difetto da rattoppare: dice "questa
+# quantita' non esiste per questo evento", e il reader imputa la mediana del
+# fold di training e alza un indicatore di assenza. Ne riconosce tre (-9999,
+# -1, -99); il nanoAOD per qualcuna usa -999.9, che il reader prenderebbe per
+# un valore buono. `_absent` mappa tutto cio' che sta sotto -90 su -9999:
+# equivalente sui dati di training (nessuno di questi ingressi sta legittima-
+# mente sotto -90) e innocuo su tutto il resto.
+#
+# I PESI stanno in utils/data/dnn, una copia sola per tutti gli anni, letta via
+# xrootd come le mappe di b-tag e di fake rate. La directory NON e' tracciata,
+# ed e' voluto: un checkout cancella i file tracciati che il branch di arrivo
+# non ha, ed e' cosi' che una volta sono spariti i pesi sotto i job in corsa
+# ("dnn_reader: cannot open ..."). Quello che git non conosce, git non lo
+# cancella. Il nome del file dice quale modello e': dopo un riesporto va
+# ricopiato qui, altrimenti i job continuano a leggere la rete vecchia senza
+# dire niente.
+##########################################################################
+
+dnnweights = 'root://eosuser.cern.ch//eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/dnn'
+
+def _absent(expr):
+    """Normalise a branch's own sentinel onto one the reader recognises."""
+    return '(float)((%s) > -90.f ? (%s) : -9999.f)' % (expr, expr)
+
+
+def _jet(i, var, sentinel):
+    """A pT-ordered CleanJet scalar; CleanJet_* has no flat nanoAOD copy."""
+    return '(float)(CleanJet_pt.size() > %d ? CleanJet_%s[%d] : %s)' % (i, var, i, sentinel)
+
+
+def _jet_mass(i):
+    return ('(float)(CleanJet_pt.size() > %d'
+            ' ? Take(Jet_mass, CleanJet_jetIdx, -1.f)[%d] : -1.f)' % (i, i))
+
+
+# -- the two that differ from the nanoAOD branch of the same name -------------
+#
+# |dphi|, which is what the networks saw. The guard matters: abs(-9999) is
+# +9999, which is a perfectly good-looking number and would be fed to the
+# network as one.
+aliases['absdphill'] = {
+    'expr': '(float)(dphill > -90.f ? abs(dphill) : -9999.f)',
+    'samples': ALL
+}
+aliases['absdphijj'] = {
+    'expr': '(float)(dphijj > -90.f ? abs(dphijj) : -9999.f)',
+    'samples': ALL
+}
+
+# -- quantities the nanoAOD does not have -------------------------------------
+
+# Zeppenfeld per object. zstar_max above is these two collapsed by a max();
+# the networks get both separately.
+aliases['zepp_l1'] = {
+    'expr': ('nLepSel > 0 && CleanJet_pt.size() > 1 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(SelLep_eta[0] - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+aliases['zepp_l2'] = {
+    'expr': ('nLepSel > 1 && CleanJet_pt.size() > 1 && abs(CleanJet_eta[0] - CleanJet_eta[1]) > 0.f'
+             ' ? (float)abs(SelLep_eta[1] - 0.5f*(CleanJet_eta[0] + CleanJet_eta[1]))'
+             '   / (float)abs(CleanJet_eta[0] - CleanJet_eta[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# R_pT, the standard VBS balance variable.
+aliases['Rpt'] = {
+    'expr': ('nLepSel > 1 && CleanJet_pt.size() > 1'
+             ' ? (float)(SelLep_pt[0]*SelLep_pt[1]) / (float)(CleanJet_pt[0]*CleanJet_pt[1])'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+# pT asymmetry of the pair: a longitudinal pair shares the energy more evenly.
+aliases['ptAsymll'] = {
+    'expr': ('nLepSel > 1 && (SelLep_pt[0] + SelLep_pt[1]) > 0.f'
+             ' ? (float)(SelLep_pt[0] - SelLep_pt[1]) / (SelLep_pt[0] + SelLep_pt[1])'
+             ' : -9.f'),
+    'samples': ALL
+}
+
+# ATLAS Table 2's projected transverse mass. Distinct from `mth`, which treats
+# the dilepton as one visible object; this keeps the two leptons separate in
+# the scalar term, so it responds differently when they are back to back.
+aliases['vsum_px'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)(SelLep_pt[0]*cos(SelLep_phi[0]) + SelLep_pt[1]*cos(SelLep_phi[1])'
+             '           + PuppiMET_pt*cos(PuppiMET_phi))'
+             ' : -9999.f'),
+    'samples': ALL
+}
+aliases['vsum_py'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)(SelLep_pt[0]*sin(SelLep_phi[0]) + SelLep_pt[1]*sin(SelLep_phi[1])'
+             '           + PuppiMET_pt*sin(PuppiMET_phi))'
+             ' : -9999.f'),
+    'samples': ALL
+}
+aliases['mTo'] = {
+    'expr': ('nLepSel > 1'
+             ' ? (float)sqrt(std::max(0.,'
+             '     pow((double)(SelLep_pt[0] + SelLep_pt[1] + PuppiMET_pt), 2)'
+             '   - pow((double)vsum_px, 2) - pow((double)vsum_py, 2)))'
+             ' : -1.f'),
+    'samples': ALL
+}
+
+
+# Smallest dR between any selected lepton and any jet above 30 GeV: what
+# catches a lepton sitting inside a soft jet, the nonprompt signature.
+aliases['drlj_min'] = {
+    'function' : 'minDeltaRLepJet',
+    'variables': ['SelLep_eta', 'SelLep_phi',
+                  'CleanJet_pt', 'CleanJet_eta', 'CleanJet_phi'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+
+
+# The two angles of the lepton pair that need no neutrino. ONE number each,
+# for the pair: in the rest frame of (l1 + l2) the momenta are exactly back to
+# back, so the subleading lepton would give exactly minus the leading one.
+aliases['lep_angles'] = {
+    'function' : 'computeLeptonAngles',
+    'variables': ['SelLep_pt', 'SelLep_eta', 'SelLep_phi', 'SelLep_pdgId'],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+aliases['cosThetaCS']  = {'expr': 'lep_angles[0]', 'samples': ALL}
+aliases['cosThetaHel'] = {'expr': 'lep_angles[1]', 'samples': ALL}
+
+# The angle between the leading lepton and each tagging jet in the dilepton
+# rest frame: dimensionless, so it survives an energy-scale shift, and the
+# only engineered input of the two models that is not a branch or a one-line
+# expression. NaN where any input is sentinel, which the reader imputes.
+aliases['llrest_angles'] = {
+    'function' : 'dnnLeptonJetRestAngles',
+    'variables': [_absent('pt1'), _absent('eta1'), _absent('phi1'),
+                  _absent('pt2'), _absent('eta2'), _absent('phi2'),
+                  _jet(0, 'pt', '-1.f'), _jet(0, 'eta', '-99.f'),
+                  _jet(0, 'phi', '-99.f'), _jet_mass(0),
+                  _jet(1, 'pt', '-1.f'), _jet(1, 'eta', '-99.f'),
+                  _jet(1, 'phi', '-99.f'), _jet_mass(1)],
+    'external' : '../utils/macros/VBS_functions.cpp',
+    'samples'  : ALL
+}
+aliases['cos_l1j1_llrest'] = {'expr': 'llrest_angles[0]', 'samples': ALL}
+aliases['cos_l1j2_llrest'] = {'expr': 'llrest_angles[1]', 'samples': ALL}
+
+# ------------------------------------------------
+# The input vector
+#
+# ORDER IS THE INTERFACE. The reader indexes positionally and checks only the
+# length, so a permutation here feeds every network the wrong numbers with no
+# error anywhere. The second column is the name the training table used, i.e.
+# `features.json` of both runs, which the exporter also writes into the weight
+# file: diff the two before trusting a new export.
+# ------------------------------------------------
+dnn_features = [
+    # expression here                      # name in features.json
+    (_absent('pt1'),                        'dnn_l1_pt'),
+    (_absent('eta1'),                       'dnn_l1_eta'),
+    (_absent('pt2'),                        'dnn_l2_pt'),
+    (_absent('eta2'),                       'dnn_l2_eta'),
+    ('(float)(nLepSel > 0 ? Lepton_pdgId[0] : 0)', 'dnn_l1_pdgId'),
+    ('(float)(nLepSel > 1 ? Lepton_pdgId[1] : 0)', 'dnn_l2_pdgId'),
+    (_absent('mll'),                        'mll'),
+    (_absent('ptll'),                       'dnn_ptll'),
+    (_absent('drll'),                       'dnn_drll'),
+    (_absent('detall'),                     'dnn_detall'),
+    ('absdphill',                           'dnn_dphill'),
+    ('(float)PuppiMET_pt',                  'PuppiMET_pt'),
+    (_absent('proxyW_l1'),                  'proxyW_l1'),
+    (_absent('proxyW_l2'),                  'proxyW_l2'),
+    (_absent('mth'),                        'dnn_mTww'),
+    ('mTo',                                 'dnn_mTo'),
+    (_absent('dphilmet1'),                  'dnn_dphi_METl1'),
+    ('zepp_l1',                             'dnn_zepp_l1'),
+    ('zepp_l2',                             'dnn_zepp_l2'),
+    (_jet(0, 'pt', '-1.f'),                 'dnn_j1_pt'),
+    (_jet(0, 'eta', '-99.f'),               'dnn_j1_eta'),
+    (_jet(1, 'pt', '-1.f'),                 'dnn_j2_pt'),
+    (_jet(1, 'eta', '-99.f'),               'dnn_j2_eta'),
+    (_absent('mjj'),                        'mjj'),
+    (_absent('drjj'),                       'dnn_drjj'),
+    ('absdphijj',                           'dnn_dphijj'),
+    (_absent('dphilep1jet1'),               'dnn_dphi_j1l1'),
+    (_absent('dphilep1jet2'),               'dnn_dphi_j2l1'),
+    ('Rpt',                                 'dnn_Rpt'),
+    ('drlj_min',                            'dnn_drlj_min'),
+    (_absent('detajj'),                     'detajj'),
+    ('cosThetaCS',                          'dnn_cosThetaCS'),
+    ('cosThetaHel',                         'dnn_cosThetaHel'),
+    ('cos_l1j1_llrest',                     'n_cos_l1_j1_llrest'),
+    ('cos_l1j2_llrest',                     'n_cos_l1_j2_llrest'),
+    ('ptAsymll',                            'dnn_ptAsymll'),
+    (_absent('mT2'),                        'mT2'),
+    (_absent('zstar_max'),                  'zstar_max'),
+]
+aliases['dnn_inputs'] = {
+    'expr': ('ROOT::VecOps::RVec<float>{'
+             + ', '.join('(float)(%s)' % _e for _e, _n in dnn_features) + '}'),
+    'samples': ALL
+}
+
+# ------------------------------------------------
+# Il modello schierato: twostage_uparT_open_64x32
+#
+# Una istanza globale, costruita una volta per job; il costruttore legge e
+# valida il file dei pesi, quindi un path sbagliato ferma il job invece di
+# riempire una colonna di zeri.
+#
+# Ogni chiamata torna un RVec<float> per evento:
+#   [0,1]  stadio 1, fondo / segnale
+#   [2..4] stadio 2, LL / TL / TT
+#   [5]    asse: il punteggio segnale-contro-fondo dello stadio 1
+#   [6]    cella, INTERO: argmax dello stadio 2 (LL/TL/TT) diviso in due dalla
+#          probabilita' vincente (tagli 0.569 LL, 0.450 TL, 0.472 TT) -> [0, 6)
+#   [7]    srotolato: cella + CDF congelata dell'asse dentro quella cella
+#
+# Da istogrammare c'e' [7]. La frazione e' una CDF, quindi n bin uniformi per
+# cella sono gli n quantili di quella cella: la regola dei quantili viaggia
+# dentro il file dei pesi, dove appartiene, e in variables.py resta libero solo
+# QUANTI bin. Solo multipli di 6: un bin a cavallo di due celle media due
+# categorie e il fit legge la media.
+#
+# Il secondo modello (mc4_uparT_open_64x32, 4 categorie) non e' qui: nessuna
+# variabile lo usa e la sua istanza globale aprirebbe un secondo file dei pesi
+# a ogni job per niente. Sta su DNNReader se serve rimetterlo.
+# ------------------------------------------------
+aliases['dnn2s'] = {
+    'external'     : f'{macros}dnn_reader_class.cc',
+    'linesToGlobal': [
+        f'dnn_reader dnn2s_inst("{dnnweights}/twostage_noupart_bveto_medium_115x64x32.root");'
+    ],
+    'function'     : 'dnn2s_inst',
+    # The event number selects the fold model when the weight file says
+    # `parity`; under `ensemble` the reader ignores it. It travels either way
+    # so that changing the rule is a re-export and not an edit here.
+    'variables'    : ['dnn_inputs', '(unsigned long long)event'],
+    'samples'      : ALL
+}
+# The stage-2 probabilities are CONDITIONAL on the event being signal: the
+# three sum to one whatever the stage-1 score says, so read them together with
+# dnn2s_signal and never as a yield.
+# The axis: p(signal) of the first stage, the LL+TL+TT-vs-background score.
+# 0..5, as 2 * argmax(LL/TL/TT) + (stage-2 winning probability above its cell
+# edge). Cut on it to select one cell, or plot it to see the populations.
+aliases['dnn2s_cell']     = {'expr': 'dnn2s[6]', 'samples': ALL}
+# The observable to fit.
+aliases['dnn2s_unrolled'] = {'expr': 'dnn2s[7]', 'samples': ALL}
+# The unrolled variable with its cell stripped off: the stage-1 score mapped
+# through the frozen CDF of its own cell, uniform on [0, 1). Histogramming
+# this under a cut on dnn2s_cell bins one cell alone.
+
+
+##########################################################################
+# Il k-factor LO -> NLO sul segnale polarizzato
+#
+# `kfactor_reader_class.cc` prende la mjj GENERATA -- i due quark uscenti del
+# record LHE (`LHEPart_status == 1 && |pdgId| <= 6`), non i jet ricostruiti --
+# e restituisce il fattore tabulato in `VV_NLO_LO_CMS_mjj.root`. Misurato sul
+# campione LL del 2024: <k> = 0.853 inclusivo e 0.819 in regione di segnale,
+# cioe' -18 per cento sul segnale.
+#
+# Perche' la stessa curva in tutti gli anni: il fattore e' una proprieta' del
+# processo e dell'ENERGIA, non dell'anno di presa dati, e tutto il Run 3 e' a
+# 13.6 TeV. `hWW13p6_KF_CMS` e' quella giusta per 2022 fino al 2026.
+# `hWW_KF_CMS` non e' un'altra energia, e' la stessa curva arrotondata a 0.01
+# su 30 bin fino a 2000 GeV invece di 120 fino a 4115 (concordano a 0.0062 in
+# mediana), e la sua banda e' schiacciata e cambia segno: non si usa. Le curve
+# `hWZ13p0_*` nello stesso file sono per il WZ.
+#
+# Tre istanze: il nominale, che entra nel peso dei tre campioni polarizzati in
+# samples.py, e le due della banda, per la nuisance di shape CMS_VV_NLO_LO_KF
+# (definita nel 2024; negli altri anni va aggiunta quando si accendono le
+# sistematiche). La banda cresce con mjj -- da +-0.9 per cento a 500 GeV a +-4
+# sopra i 3 TeV -- quindi e' correlata con mjj e percio' col punteggio della
+# rete: shape, non lnN.
+#
+# Solo sui tre polarizzati. Nota la conseguenza: WW_EWK resta LO, quindi il
+# confronto fra la somma dei polarizzati e l'inclusivo -- il controllo
+# dell'interferenza -- si sposta di questo 18 per cento e va letto sapendolo.
+#
+# Il file sta in utils/data/kfactor e si legge via xrootd, come le mappe di
+# b-tag e di fake rate: e' un ingresso condiviso fra gli anni, quindi una copia
+# sola e tracciata.
+##########################################################################
+
+kfactors      = 'root://eosuser.cern.ch//eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/kfactor'
+kfactor_file  = f'{kfactors}/VV_NLO_LO_CMS_mjj.root'
+kfactor_histo = 'hWW13p6_KF_CMS'
+
+polarised = [skey for skey in ('VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL',
+                               'VBS_SSWW_WWCM_TT') if skey in samples]
+
+for _alias, _histo in [('kfWW',      kfactor_histo),
+                       ('kfWW_up',   kfactor_histo + 'Up'),
+                       ('kfWW_down', kfactor_histo + 'Down')]:
+    aliases[_alias] = {
+        'external'     : f'{macros}kfactor_reader_class.cc',
+        'linesToGlobal': [
+            f'kfactor_reader {_alias}_inst("{kfactor_file}", "{_histo}");'
+        ],
+        'function'     : f'{_alias}_inst',
+        # I tipi sono quelli del nanoAOD e sono pinnati qui, non nella macro:
+        # LHEPart_pt/eta/phi/mass sono float[] e pdgId/status int[]. Il Define
+        # tipizzato confronta i tipi e non converte (vedi §7 del CLAUDE.md).
+        'variables'    : ['LHEPart_pt', 'LHEPart_eta', 'LHEPart_phi',
+                          'LHEPart_mass', 'LHEPart_pdgId', 'LHEPart_status'],
+        'samples'      : polarised,
+    }

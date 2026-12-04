@@ -1,7 +1,11 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_22EE'
+# La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
+# proposito: il run precedente sta in rootFile/261012_22EE e non va
+# sovrascritto, anche perche' e' quello con cui si confronta.
+tagger = '261130_22EE'
+# tagger = '261012_22EE'
 
 # used by mkShape to define output directory for root files
 outputDir = 'rootFile/' + tagger
@@ -42,3 +46,14 @@ outputDirDatacard = 'datacards/' + tagger
 
 scripts_run_folder    = "${MY_PATH_JOBS}/2022EE/"+tag+"_"+tagger+"/run_scripts"
 script_batch_location = "${MY_PATH_JOBS}/2022EE/"+tag+"_"+tagger+"/batch_scripts"
+
+# snapshot.py -- cartelle dei job di snapshot, separate da quelle delle shape
+# (mkSnapshot le legge da qui; senza, scrive dove scrivono le shape).
+# `folder_where_to_save_trees` NON va messo qui: lo fissa snapshot.py.
+batchScriptLocation = "${MY_PATH_JOBS}/2022EE/" + tag + "_" + tagger + "/batch_scripts_snapshot"
+snapshotRunFolder   = "${MY_PATH_JOBS}/2022EE/" + tag + "_" + tagger + "/run_scripts_snapshot"
+
+jobs_config = {
+    'submitBatch': {'jobFlavour': 'nextweek'},
+    'haddBatch':   {'jobFlavour': 'nextweek'},
+}

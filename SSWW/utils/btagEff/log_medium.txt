@@ -1,0 +1,14 @@
+UParTAK4B
+loose0.0246
+medium0.1272
+tight0.4648
+xtight0.6298
+xxtight0.9739
+Warning in <TClass::Init>: no dictionary for class edm::Hash<1> is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessHistory is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessConfiguration is available
+Warning in <TClass::Init>: no dictionary for class edm::ParameterSetBlob is available
+Warning in <TClass::Init>: no dictionary for class pair<edm::Hash<1>,edm::ParameterSetBlob> is available
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_medium.png has been created

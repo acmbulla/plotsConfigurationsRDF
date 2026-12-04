@@ -1,7 +1,11 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_Run3'
+# La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
+# proposito: il run precedente sta in rootFile/261012_Run3 e non va
+# sovrascritto, anche perche' e' quello con cui si confronta.
+tagger = '261125'
+# tagger = '261012_Run3'
 tag = tag + "_" + tagger
 
 # used by mkShape to define output directory for root files
@@ -48,7 +52,7 @@ lumi = 307.4
 
 # used by mkPlot to define output directory for plots
 # different from "outputDir" to do things more tidy
-outputDirPlots = './plots/' + tag +"_v3"
+outputDirPlots = './plots/' + tag +"_v4"
 
 
 # used by mkDatacards to define output directory for datacards

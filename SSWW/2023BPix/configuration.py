@@ -1,7 +1,11 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_23Bpix'
+# La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
+# proposito: il run precedente sta in rootFile/261012_23Bpix e non va
+# sovrascritto, anche perche' e' quello con cui si confronta.
+tagger = '261130_23Bpix'
+# tagger = '261012_23Bpix'
 
 # used by mkShape to define output directory for root files
 outputDir = 'rootFile/' + tagger
@@ -42,3 +46,8 @@ outputDirDatacard = 'datacards/' + tagger
 
 scripts_run_folder    = "${MY_PATH_JOBS}/2023Bpix/"+tag+"_"+tagger+"/run_scripts"
 script_batch_location = "${MY_PATH_JOBS}/2023Bpix/"+tag+"_"+tagger+"/batch_scripts"
+
+jobs_config = {
+    'submitBatch': {'jobFlavour': 'nextweek'},
+    'haddBatch':   {'jobFlavour': 'nextweek'},
+}

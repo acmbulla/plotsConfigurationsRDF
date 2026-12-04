@@ -5,11 +5,11 @@ searchFiles = SearchFiles()
 useXROOTD = False
 redirector = 'root://eoscms.cern.ch/'
 
-mcProduction       = 'Summer24_150x_nAODv15_Full2024v15'
+mcProduction       = 'Summer24_150x_nAODv15_Full2024v15__old'
 mcSteps            = 'MCl2loose2024v15__MCCorr2024v15__JERFrom23BPix__l2tight'
-dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma'
-dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon'
-dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG'
+dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma__old'
+dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon__old'
+dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG__old'
 dataSteps          = 'DATAl2loose2024v15__l2loose'
 
 ##############################################
@@ -119,7 +119,7 @@ files = nanoGetSampleFiles(mcDirectory, 'DYto2E-2Jets_MLL-50') | \
 samples['DY'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -147,7 +147,7 @@ files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') | \
 samples['top'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -172,7 +172,7 @@ files = nanoGetSampleFiles(mcDirectory, 'TTLNu') | \
 samples['tVx'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -204,7 +204,7 @@ files = nanoGetSampleFiles(mcDirectory, 'GluGlutoContintoWWtoENuENu') | \
 samples['ggWW'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -220,7 +220,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WZJJ_EWK')
 samples['WZJJ_EWK'] = {
     'name': files,
     'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -230,7 +230,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu')
 samples['WZJJ_QCD'] = {
     'name': files,
     'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -240,7 +240,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WZJJ_Interference')
 samples['WZJJ_Int'] = {
     'name': files,
     'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -265,7 +265,7 @@ files = nanoGetSampleFiles(mcDirectory, 'ZZJJTo4L_EWK') | \
 samples['ZZ'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }   
@@ -275,7 +275,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WW_DPS')
 samples['WW_DPS'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }    
@@ -304,7 +304,7 @@ files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100') 
 samples['Zg'] = {
     'name': files,
     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)',
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -319,7 +319,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
 samples['Wg'] = {
     'name': files,
     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)',
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -345,7 +345,7 @@ files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100') 
 samples['ZgS'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -369,7 +369,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
 samples['WgS'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -385,7 +385,7 @@ files =  nanoGetSampleFiles(mcDirectory, "WZJJ_EWK")
 samples['WZSJJ_EWK'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -399,7 +399,7 @@ files =  nanoGetSampleFiles(mcDirectory, "WZTo3LNu") | \
 samples['WZSJJ_QCD'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -424,7 +424,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WWW') | \
 samples['VVV'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -438,7 +438,7 @@ files = nanoGetSampleFiles(mcDirectory, 'GluGluHToWWTo2L2Nu_M125')
 samples['ggH_hww'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -448,7 +448,7 @@ files = nanoGetSampleFiles(mcDirectory, 'VBFHToWWTo2L2Nu_M125')
 samples['qqH_hww'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -463,7 +463,7 @@ files = nanoGetSampleFiles(mcDirectory, 'VH-HToNon2B') | \
 samples['higgs'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -475,7 +475,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WpWmJJ_QCD_noTop') | \
 samples['OSWW'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 4000000,
+    'MaxEventsPerJob': 2000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -486,22 +486,31 @@ samples['OSWW'] = {
 ###########################################
 
 #   WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
-samples['VBS_SSWW'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
-}
+# COMMENTATO. `VBS_SSWW` e' il campione inclusivo EWK+QCD dello stesso stato
+# finale che LL/TL/TT decompongono, e con WW_EWK, WW_QCD e WW_Int nella lista
+# sarebbe gli stessi eventi una seconda volta. Resta qui perche' serve di nuovo
+# appena si vuole il confronto polarizzati-contro-inclusivo.
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
+# samples['VBS_SSWW'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 1000000,
+# #    'splitParts': 10,
+# #    'useParts'  : [0, 1, 2, 3],
+# }
 
 
 # VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8
+# Il peso dei tre campioni polarizzati porta il k-factor LO -> NLO, `kfWW`,
+# definito in aliases.py dalla mjj generata (vedi il blocco in fondo a quel
+# file). Vale ~0.82 in regione di segnale, quindi non e' un dettaglio: e' -18%
+# sul segnale. Sta nel peso del sample e non in una nuisance perche' e' il
+# nominale; la sua banda e' la nuisance CMS_VV_NLO_LO_KF.
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_LL')
 samples['VBS_SSWW_WWCM_LL'] = {
     'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'weight': mcCommonWeight + ' * kfWW',
+    'MaxEventsPerJob': 100000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -510,8 +519,8 @@ samples['VBS_SSWW_WWCM_LL'] = {
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TL')
 samples['VBS_SSWW_WWCM_TL'] = {
     'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'weight': mcCommonWeight + ' * kfWW',
+    'MaxEventsPerJob': 100000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -520,8 +529,8 @@ samples['VBS_SSWW_WWCM_TL'] = {
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TT')
 samples['VBS_SSWW_WWCM_TT'] = {
     'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'weight': mcCommonWeight + ' * kfWW',
+    'MaxEventsPerJob': 100000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -531,7 +540,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_EWK_noTop')
 samples['WW_EWK'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -541,7 +550,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_QCD_noTop')
 samples['WW_QCD'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -551,7 +560,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_Interference')
 samples['WW_Int'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
+    'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
 }
@@ -607,3 +616,68 @@ for _, sd in DataRun:
             datatag: DataTrig[pd]
         })
 
+##########################################################################
+# Il taglio in ere: ogni anno prende la sua fetta della stessa produzione MC
+#
+# 2024, 2025 e 2026 puntano alla STESSA produzione
+# (`Summer24_150x_nAODv15_Full2024v15__old`, identica in tutti e tre i samples.py) e
+# hanno dati diversi. Senza split i tre anni userebbero gli stessi eventi
+# simulati tre volte: le loro incertezze statistiche MC sarebbero correlate al
+# cento per cento e la combinazione le conterebbe come indipendenti, cioe' il
+# Run3 combinato uscirebbe piu' preciso di quanto e'.
+#
+# `split` e' la lista delle percentuali, una per era, che somma a 100; `era` e'
+# l'indice 1-based dentro quella lista. Il framework ordina i file, calcola i
+# bordi cumulativi in eventi e applica Range() ai file a cavallo di un bordo
+# (`analysisFactory.py:_apply_era_split`), quindi le fette sono contigue e
+# disgiunte per costruzione e l'ultima finisce sull'ultimo evento: nessun
+# evento si perde e nessuno si duplica.
+#
+#   era 1 -> 2024,  era 2 -> 2025,  era 3 -> 2026
+#
+# SOLO SUL MONTE CARLO. DATA e Fake sono esclusi perche' vengono dai dati di
+# QUELL'anno -- ogni anno ha il suo `dataReco*` -- e tagliarli vorrebbe dire
+# buttare via dati veri. Il filtro guarda `isData`, cosi' un nuovo sample di
+# dati si esclude da solo invece di dipendere dal suo nome.
+#
+# NOTA sulle percentuali: 40/40/20 non e' il rapporto delle luminosita' di
+# adesso, che e' 110.11 / 110.73 / 25.84, cioe' 45/45/11. Per il 2026, che e'
+# ancora in corso, la fetta e' quindi generosa rispetto ai dati che ha oggi.
+# Conta perche' l'errore statistico MC di un anno segue la fetta e non la sua
+# luminosita': se il 2026 chiude molto sotto il venti per cento, la sua
+# statistica MC e' sovrabbondante e quella del 2024 e del 2025 e' stata
+# tagliata per niente.
+##########################################################################
+
+_era_split = [40, 40, 20]
+_era       = 1
+
+# La compensazione del peso, e perche' serve.
+#
+# `_apply_era_split` decide soltanto QUALI EVENTI SI LEGGONO: ordina i file,
+# calcola i bordi in eventi e applica Range(). Non tocca il peso, e nessuno lo
+# tocca -- mkShapes moltiplica il peso globale per la luminosita' dell'anno
+# (`mkShapes.py:596`, `* self._lumi`), che e' quella piena: 110.11 per il 2024.
+# Ma XSWeight e' xs / somma-dei-pesi sulla produzione INTERA, quindi leggerne
+# i quattro decimi da' i quattro decimi della resa.
+#
+# Senza il fattore qui sotto le rese MC del 2024 e del 2025 escono 2.5 volte
+# basse e quelle del 2026 5 volte basse, mentre i dati sono giusti: un fondo
+# che non torna coi dati per un fattore, e nessun errore da nessuna parte.
+#
+# Il fattore non e' un trucco e non e' gratis: 1/f eventi con peso f volte piu'
+# grande danno la stessa resa e un errore statistico MC piu' grande di
+# sqrt(1/f). E' il prezzo vero dello split, ed e' giusto che si veda.
+#
+# Da mettere a False se la compensazione viene fatta altrove, per esempio con
+# una luminosita' ridotta in configuration.py invece che qui.
+_era_compensate = True
+_era_scale      = 100.0 / _era_split[_era - 1]
+
+for _skey, _sample in samples.items():
+    if 'isData' in _sample:
+        continue
+    _sample['split'] = list(_era_split)
+    _sample['era']   = _era
+    if _era_compensate:
+        _sample['weight'] = '(' + _sample['weight'] + ') * ' + repr(_era_scale)

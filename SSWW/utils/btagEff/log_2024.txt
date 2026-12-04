@@ -1,0 +1,85 @@
+nohup: ignoring input
+UParTAK4B
+loose0.0246
+medium0.1272
+tight0.4648
+xtight0.6298
+xxtight0.9739
+Warning in <TClass::Init>: no dictionary for class edm::Hash<1> is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessHistory is available
+Warning in <TClass::Init>: no dictionary for class edm::ProcessConfiguration is available
+Warning in <TClass::Init>: no dictionary for class edm::ParameterSetBlob is available
+Warning in <TClass::Init>: no dictionary for class pair<edm::Hash<1>,edm::ParameterSetBlob> is available
+5 mappe in una passata (1 branch): UParTAK4B/loose UParTAK4B/medium UParTAK4B/tight UParTAK4B/xtight UParTAK4B/xxtight
+conto gli eventi (apre tutti i file, puo' durare)...
+215257841 eventi
+  1%  4305156/215257841  149s trascorsi, ~7337s rimasti
+  3%  8610312/215257841  275s trascorsi, ~6606s rimasti
+  5%  12915468/215257841  414s trascorsi, ~6489s rimasti
+  7%  17220624/215257841  540s trascorsi, ~6210s rimasti
+  -9%  21525780/215257841  672s trascorsi, ~6056s rimasti
+  -7%  25830936/215257841  823s trascorsi, ~6042s rimasti
+  -5%  30136092/215257841  948s trascorsi, ~5827s rimasti
+  -3%  34441248/215257841  1086s trascorsi, ~5701s rimasti
+  -1%  38746404/215257841  1207s trascorsi, ~5501s rimasti
+  0%  43051560/215257841  1370s trascorsi, ~5480s rimasti
+  2%  47356716/215257841  1475s trascorsi, ~5232s rimasti
+  4%  51661872/215257841  1598s trascorsi, ~5062s rimasti
+  6%  55967028/215257841  1708s trascorsi, ~4863s rimasti
+  8%  60272184/215257841  1835s trascorsi, ~4721s rimasti
+  -9%  64577340/215257841  1941s trascorsi, ~4530s rimasti
+  -7%  68882496/215257841  2062s trascorsi, ~4383s rimasti
+  -5%  73187652/215257841  2187s trascorsi, ~4246s rimasti
+  -3%  77492808/215257841  2296s trascorsi, ~4082s rimasti
+  -1%  81797964/215257841  2407s trascorsi, ~3927s rimasti
+  0%  86103120/215257841  2519s trascorsi, ~3778s rimasti
+  2%  90408276/215257841  2625s trascorsi, ~3626s rimasti
+  4%  94713432/215257841  2747s trascorsi, ~3497s rimasti
+  6%  99018588/215257841  2855s trascorsi, ~3352s rimasti
+  8%  103323744/215257841  3000s trascorsi, ~3250s rimasti
+  -9%  107628900/215257841  3109s trascorsi, ~3109s rimasti
+  -7%  111934056/215257841  3215s trascorsi, ~2968s rimasti
+  -5%  116239212/215257841  3362s trascorsi, ~2864s rimasti
+  -3%  120544368/215257841  3505s trascorsi, ~2754s rimasti
+  -1%  124849524/215257841  3621s trascorsi, ~2622s rimasti
+  0%  129154680/215257841  3734s trascorsi, ~2489s rimasti
+  2%  133459836/215257841  3853s trascorsi, ~2362s rimasti
+  4%  137764992/215257841  3974s trascorsi, ~2235s rimasti
+  6%  142070148/215257841  4087s trascorsi, ~2105s rimasti
+  8%  146375304/215257841  4196s trascorsi, ~1974s rimasti
+  -9%  150680460/215257841  4305s trascorsi, ~1845s rimasti
+  -7%  154985616/215257841  4418s trascorsi, ~1718s rimasti
+  -5%  159290772/215257841  4523s trascorsi, ~1589s rimasti
+  -3%  163595928/215257841  4637s trascorsi, ~1464s rimasti
+  -1%  167901084/215257841  4752s trascorsi, ~1340s rimasti
+  0%  172206240/215257841  4850s trascorsi, ~1212s rimasti
+  2%  176511396/215257841  4969s trascorsi, ~1090s rimasti
+  4%  180816552/215257841  5082s trascorsi, ~968s rimasti
+  6%  185121708/215257841  5199s trascorsi, ~846s rimasti
+  8%  189426864/215257841  5309s trascorsi, ~724s rimasti
+  -9%  193732020/215257841  5434s trascorsi, ~603s rimasti
+  -7%  198037176/215257841  5551s trascorsi, ~482s rimasti
+  -5%  202342332/215257841  5676s trascorsi, ~362s rimasti
+  -3%  206647488/215257841  5833s trascorsi, ~243s rimasti
+  -1%  210952644/215257841  5960s trascorsi, ~121s rimasti
+  0%  215257800/215257841  6080s trascorsi, ~0s rimasti
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_loose.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_loose.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/bTagEff_2024_ttbar_UParTAK4B_loose.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_medium.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_medium.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/bTagEff_2024_ttbar_UParTAK4B_medium.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_tight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_tight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/bTagEff_2024_ttbar_UParTAK4B_tight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_xtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_xtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/bTagEff_2024_ttbar_UParTAK4B_xtight.root
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/bjet_eff_2024_ttbar_UParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/cjet_eff_2024_ttbar_UParTAK4B_xxtight.png has been created
+Info in <TCanvas::Print>: png file /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/efficiencies/ljet_eff_2024_ttbar_UParTAK4B_xxtight.png has been created
+scritto /eos/user/a/abulla/latinoRDF/plotsConfigurationsRDF/SSWW/utils/data/btag/2024/bTagEff_2024_ttbar_UParTAK4B_xxtight.root
