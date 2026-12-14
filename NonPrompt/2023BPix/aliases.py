@@ -1,0 +1,53 @@
+#
+# List of aliases to be "defined"
+# This list will NOT be the actual "Alias" of RDataFrame (as useless)
+# but "Define" of all this math will be performed
+#
+# NB: mcALL and ALL are defined in samples.py
+#
+
+eleWP = 'cutBased_MediumID_tthMVA_Run3'
+muWP  = 'cut_TightID_pfIsoTight_HWW_tthmva_67'
+
+
+
+aliases['PromptGenLepMatch2l'] = {
+    'expr': '(Lepton_promptgenmatched.size() > 0 ? Lepton_promptgenmatched[0] : 0.) * (Lepton_promptgenmatched.size() > 1 ? Lepton_promptgenmatched[1] : 0.)',
+    'samples': mcALL
+}
+
+
+
+# -------- lepton WP
+aliases['LepWPCut'] = {
+    'expr': 'LepCut2l__ele_'+eleWP+'__mu_'+muWP ,
+    'samples': ALL
+}
+
+aliases['LepWPSF'] = {
+    'expr': 'LepSF2l__ele_'+eleWP+'__mu_'+muWP,
+    'samples': mcALL
+}
+
+
+
+# FIXME: b tagging SF not included (see SSWW, correctionlib based)
+
+
+
+aliases['Top_pTrw'] = {
+    'expr': '(topGenPt * antitopGenPt > 0.) * (TMath::Sqrt((0.103*TMath::Exp(-0.0118*topGenPt) - 0.000134*topGenPt + 0.973) * (0.103*TMath::Exp(-0.0118*antitopGenPt) - 0.000134*antitopGenPt + 0.973))) + (topGenPt * antitopGenPt <= 0.)',
+    'samples': ['top']
+}
+
+
+
+#
+# number of jets, used in cuts.py
+# float, so that it can be also plotted (Histo1D<float>)
+#
+aliases['njet'] = {
+    'expr': 'static_cast<float>(ROOT::VecOps::Sum(CleanJet_pt > 30))',
+    'samples': ALL
+}
+
