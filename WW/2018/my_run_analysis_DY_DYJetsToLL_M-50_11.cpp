@@ -238,7 +238,8 @@ int main() {
     //  Define variables
     current_node = SafeDefine(current_node, "events", "1");
     current_node = SafeDefine(current_node, "pt1", "pt1");
-    current_node = SafeDefine(current_node, "mll", "myVariableMll");
+    current_node = SafeDefine(current_node, "mll", "mll");
+    current_node = SafeDefine(current_node, "mllMy", "myVariableMll");
     current_node = SafeDefine(current_node, "mjj", "mjj");
 
 
@@ -272,6 +273,9 @@ int main() {
     hist_map_1D["lowmll_ee"].push_back(node_lowmll_ee.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["lowmll_ee___DY_Low"].push_back(node_lowmll_ee___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_ee___DY_High"].push_back(node_lowmll_ee___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["lowmll_ee"].push_back(node_lowmll_ee.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["lowmll_ee___DY_Low"].push_back(node_lowmll_ee___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["lowmll_ee___DY_High"].push_back(node_lowmll_ee___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["lowmll_ee"].push_back(node_lowmll_ee.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["lowmll_ee___DY_Low"].push_back(node_lowmll_ee___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_ee___DY_High"].push_back(node_lowmll_ee___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -292,6 +296,9 @@ int main() {
     hist_map_1D["highmll_ee"].push_back(node_highmll_ee.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["highmll_ee___DY_Low"].push_back(node_highmll_ee___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_ee___DY_High"].push_back(node_highmll_ee___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["highmll_ee"].push_back(node_highmll_ee.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["highmll_ee___DY_Low"].push_back(node_highmll_ee___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["highmll_ee___DY_High"].push_back(node_highmll_ee___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["highmll_ee"].push_back(node_highmll_ee.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["highmll_ee___DY_Low"].push_back(node_highmll_ee___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_ee___DY_High"].push_back(node_highmll_ee___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -312,6 +319,9 @@ int main() {
     hist_map_1D["lowmll_mumu"].push_back(node_lowmll_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["lowmll_mumu___DY_Low"].push_back(node_lowmll_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_mumu___DY_High"].push_back(node_lowmll_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["lowmll_mumu"].push_back(node_lowmll_mumu.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["lowmll_mumu___DY_Low"].push_back(node_lowmll_mumu___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["lowmll_mumu___DY_High"].push_back(node_lowmll_mumu___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["lowmll_mumu"].push_back(node_lowmll_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["lowmll_mumu___DY_Low"].push_back(node_lowmll_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_mumu___DY_High"].push_back(node_lowmll_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -332,6 +342,9 @@ int main() {
     hist_map_1D["highmll_mumu"].push_back(node_highmll_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["highmll_mumu___DY_Low"].push_back(node_highmll_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_mumu___DY_High"].push_back(node_highmll_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["highmll_mumu"].push_back(node_highmll_mumu.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["highmll_mumu___DY_Low"].push_back(node_highmll_mumu___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["highmll_mumu___DY_High"].push_back(node_highmll_mumu___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["highmll_mumu"].push_back(node_highmll_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["highmll_mumu___DY_Low"].push_back(node_highmll_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_mumu___DY_High"].push_back(node_highmll_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -352,6 +365,9 @@ int main() {
     hist_map_1D["DY_cr"].push_back(node_DY_cr.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr___DY_Low"].push_back(node_DY_cr___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr___DY_High"].push_back(node_DY_cr___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr"].push_back(node_DY_cr.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["DY_cr___DY_Low"].push_back(node_DY_cr___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr___DY_High"].push_back(node_DY_cr___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["DY_cr"].push_back(node_DY_cr.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["DY_cr___DY_Low"].push_back(node_DY_cr___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr___DY_High"].push_back(node_DY_cr___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -372,6 +388,9 @@ int main() {
     hist_map_1D["DY_cr_eleele"].push_back(node_DY_cr_eleele.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr_eleele___DY_Low"].push_back(node_DY_cr_eleele___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_eleele___DY_High"].push_back(node_DY_cr_eleele___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr_eleele"].push_back(node_DY_cr_eleele.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["DY_cr_eleele___DY_Low"].push_back(node_DY_cr_eleele___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr_eleele___DY_High"].push_back(node_DY_cr_eleele___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["DY_cr_eleele"].push_back(node_DY_cr_eleele.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["DY_cr_eleele___DY_Low"].push_back(node_DY_cr_eleele___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_eleele___DY_High"].push_back(node_DY_cr_eleele___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -392,6 +411,9 @@ int main() {
     hist_map_1D["DY_cr_mumu"].push_back(node_DY_cr_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr_mumu___DY_Low"].push_back(node_DY_cr_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_mumu___DY_High"].push_back(node_DY_cr_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr_mumu"].push_back(node_DY_cr_mumu.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight"));
+    hist_map_1D["DY_cr_mumu___DY_Low"].push_back(node_DY_cr_mumu___DY_Low.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr_mumu___DY_High"].push_back(node_DY_cr_mumu___DY_High.Histo1D<float>({"h_mllMy", "mllMy", 200, 10, 500}, "mllMy", "my_sample_weight_DY_High"));
     hist_map_1D["DY_cr_mumu"].push_back(node_DY_cr_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
     hist_map_1D["DY_cr_mumu___DY_Low"].push_back(node_DY_cr_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_mumu___DY_High"].push_back(node_DY_cr_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
@@ -407,6 +429,8 @@ int main() {
     list_of_variables_1D.push_back("pt1");
     list_of_variables_fold_1D.push_back(3);
     list_of_variables_1D.push_back("mll");
+    list_of_variables_fold_1D.push_back(3);
+    list_of_variables_1D.push_back("mllMy");
     list_of_variables_fold_1D.push_back(3);
     list_of_variables_1D.push_back("mjj");
     list_of_variables_fold_1D.push_back(3);

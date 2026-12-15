@@ -56,7 +56,7 @@ variables['mll']  = {   'name': 'mll',
 #
 #
 #
-variables['mll']  = {   'name': 'myVariableMll',
+variables['mllMy']  = { 'name': 'myVariableMll',
                         'range' : (200,10,500),
                         'xaxis' : 'mll TEST [GeV]',
                         'fold' : 3,
