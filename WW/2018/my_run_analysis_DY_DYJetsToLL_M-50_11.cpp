@@ -228,22 +228,6 @@ int main() {
 
 
     //
-    // In RDataFrame, all variables must be defined before being plotted
-    // The pro of this is that they can be used also in cuts
-    //
-    // In case of already defined variables, for example "mll", and "mll" is already defined in the TTree,
-    // the code "SafeDefine" should handle this, and "Define" a variable only when needed
-    //
-
-    //  Define variables
-    current_node = SafeDefine(current_node, "events", "1");
-    current_node = SafeDefine(current_node, "pt1", "pt1");
-    current_node = SafeDefine(current_node, "mll", "mll");
-    current_node = SafeDefine(current_node, "mllMy", "myVariableMll");
-    current_node = SafeDefine(current_node, "mjj", "mjj");
-
-
-    //
     // The variation for variable that first need to be defined must happen now
     // after the variable is actually defined
     //
@@ -252,6 +236,24 @@ int main() {
     // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree
     current_node = current_node.Vary("myVariableMll", mll_updown, {"myVariableMll"}, {"Up", "Down"}, "nuisance_morph_myVariableMll");
     // variations for single variable (if available)  [end]
+
+
+
+    //
+    // In RDataFrame, all variables must be defined before being plotted
+    // The pro of this is that they can be used also in cuts
+    //
+    // In case of already defined variables, for example "mll", and "mll" is already defined in the TTree,
+    // the code "SafeDefine" should handle this, and "Define" a variable only when needed
+    //
+
+    //  Define variables from variables.py
+    current_node = SafeDefine(current_node, "events", "1");
+    current_node = SafeDefine(current_node, "pt1", "pt1");
+    current_node = SafeDefine(current_node, "mll", "mll");
+    current_node = SafeDefine(current_node, "mllMy", "myVariableMll");
+    current_node = SafeDefine(current_node, "mjj", "mjj");
+//  Define variables from variables.py [end]
 
 
     // Define cuts and histograms
