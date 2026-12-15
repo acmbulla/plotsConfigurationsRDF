@@ -31,6 +31,30 @@ aliases['LepWPSF'] = {
 
 
 
+aliases['mumu'] = {
+    'expr': '(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * (Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == -13*13',
+    'samples': ALL
+}
+
+aliases['ee'] = {
+    'expr': '(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * (Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == -11*11',
+    'samples': ALL
+}
+
+
+aliases['emu'] = {
+    'expr': '((Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) == 11) && ((Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 13)',
+    'samples': ALL
+}
+
+aliases['mue'] = {
+    'expr': '((Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) == 13) && ((Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 11)',
+    'samples': ALL
+}
+
+
+
+
 # FIXME: b tagging SF not included (see SSWW, correctionlib based)
 
 

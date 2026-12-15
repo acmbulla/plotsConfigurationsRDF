@@ -15,6 +15,7 @@
 #include <typeinfo>
 #include <regex>
 #include "TMVA/RReader.hxx"
+#include "TMVA/RBDT.hxx"
 #include "TMVA/RInferenceUtils.hxx"
 
 
@@ -238,6 +239,20 @@ int main() {
     current_node = SafeDefine(current_node, "events", "1");
     current_node = SafeDefine(current_node, "pt1", "pt1");
     current_node = SafeDefine(current_node, "mll", "mll");
+
+
+    //
+    // The variation for variable that first need to be defined must happen now
+    // after the variable is actually defined
+    //
+
+    
+    // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree
+    current_node = current_node.Vary("myVariableMll", mll_updown, {"myVariableMll"}, {"Up", "Down"}, "nuisance_morph_myVariableMll");
+    // variations for single variable (if available)  [end]
+
+
+    // Define cuts and histograms
     current_node = current_node.Filter("  (Lepton_pdgId.size() > 0 ? Lepton_pt[0]: -99) > 25            && (Lepton_pdgId.size() > 1 ? Lepton_pt[1]: -99) > 10            && abs(Lepton_pdgId.size() > 0 ? Lepton_eta[0]: -99) < 2.5            && abs(Lepton_pdgId.size() > 1 ? Lepton_eta[1]: -99) < 2.5 ", "supercut");
     auto node_lowmll_ee = current_node.Filter("mll>40 && mll<120 && ee", "lowmll_ee");
     ROOT::RDF::RNode node_lowmll_ee___DY_Low = node_lowmll_ee.Filter("mll<70", "cut_DY_Low");
@@ -373,17 +388,6 @@ int main() {
     list_of_variables_fold_1D.push_back(3);
 
 
-    //
-    // The variation for variable that first need to be defined must happen now
-    // after the variable is actually defined
-    //
-
-    
-    // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree
-    varied_df = varied_df.Vary("myVariableMll", mll_updown, {"myVariableMll"}, {"Up", "Down"}, "nuisance_morph_myVariableMll");
-    // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree  [end]
-
-
 
     // Variations + RunGraphs
     std::vector<ROOT::RDF::Experimental::RResultMap<TH1D>> results_1D_variations;
@@ -408,7 +412,10 @@ int main() {
     if (!hist_map_2D.empty()) ROOT::RDF::RunGraphs(all_booking_2D);
 
     std::map<std::string, std::pair<std::string, int>> map_nuisances_name_for_averaged_histograms;
+
+
     
+
 
     TFile out_file("rootFile/root_file___DY_DYJetsToLL_M-10to50_NLO_0.root", "RECREATE");
     int big_loop = 0;
