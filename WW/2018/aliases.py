@@ -15,7 +15,7 @@ muWP='cut_Tight_HWWW_tthmva_80'
 
 
 aliases['PromptGenLepMatch2l'] = {
-    'expr': '(Lepton_promptgenmatched.size() > 0 ? Lepton_promptgenmatched[0] : 0.) * (Lepton_promptgenmatched.size() > 1 ? Lepton_promptgenmatched[0] : 0.)',
+    'expr': '(Lepton_promptgenmatched.size() > 0 ? Lepton_promptgenmatched[0] : 0.) * (Lepton_promptgenmatched.size() > 1 ? Lepton_promptgenmatched[1] : 0.)',
     'samples': mcALL
 }
 
@@ -165,7 +165,7 @@ aliases['mll'] = {
 
 
 aliases['pt1'] = {
-  'expr': '0.9f*CleanJet_pt[0]',  # 0.9f and not 0.9 because I want the result float and not double (nanoaod has mostly float)
+  'expr': '0.9f*(CleanJet_pt.size() > 0 ? CleanJet_pt[0] : -9999.)',  # 0.9f and not 0.9 because I want the result float and not double (nanoaod has mostly float)
   'type'     : 'redefine',    # this would use "redefine", for example for morphing
   'samples': mcALL
 }

@@ -163,7 +163,7 @@ int main() {
     
 
     //  aliases and functions (in aliases.py order)
-    varied_df = SafeDefine(varied_df, "PromptGenLepMatch2l", "(Lepton_promptgenmatched.size() > 0 ? Lepton_promptgenmatched[0] : 0.) * (Lepton_promptgenmatched.size() > 1 ? Lepton_promptgenmatched[0] : 0.)");
+    varied_df = SafeDefine(varied_df, "PromptGenLepMatch2l", "(Lepton_promptgenmatched.size() > 0 ? Lepton_promptgenmatched[0] : 0.) * (Lepton_promptgenmatched.size() > 1 ? Lepton_promptgenmatched[1] : 0.)");
     varied_df = SafeDefine(varied_df, "mumu", "(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * (Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == -13*13");
     varied_df = SafeDefine(varied_df, "ee", "(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * (Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == -11*11");
     varied_df = SafeDefine(varied_df, "LepWPCut", "LepCut2l__ele_mvaFall17V2Iso_WP90_tthmva_70__mu_cut_Tight_HWWW_tthmva_80");
@@ -185,7 +185,7 @@ int main() {
 
     varied_df = varied_df.Redefine("mll", new_mass, { "_var_mll_0" } );
 
-    varied_df = SafeRedefine(varied_df, "pt1", "0.9f*CleanJet_pt[0]");
+    varied_df = SafeRedefine(varied_df, "pt1", "0.9f*(CleanJet_pt.size() > 0 ? CleanJet_pt[0] : -9999.)");
     varied_df = varied_df
                      .Define("_var_myVariableMll_0", "Lepton_pt[0]")
                      .Define("_var_myVariableMll_1", "Lepton_eta[0]")
@@ -238,7 +238,8 @@ int main() {
     //  Define variables
     current_node = SafeDefine(current_node, "events", "1");
     current_node = SafeDefine(current_node, "pt1", "pt1");
-    current_node = SafeDefine(current_node, "mll", "mll");
+    current_node = SafeDefine(current_node, "mll", "myVariableMll");
+    current_node = SafeDefine(current_node, "mjj", "mjj");
 
 
     //
@@ -271,6 +272,9 @@ int main() {
     hist_map_1D["lowmll_ee"].push_back(node_lowmll_ee.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["lowmll_ee___DY_Low"].push_back(node_lowmll_ee___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_ee___DY_High"].push_back(node_lowmll_ee___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["lowmll_ee"].push_back(node_lowmll_ee.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["lowmll_ee___DY_Low"].push_back(node_lowmll_ee___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["lowmll_ee___DY_High"].push_back(node_lowmll_ee___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_highmll_ee = current_node.Filter("mll>120 && ee", "highmll_ee");
     ROOT::RDF::RNode node_highmll_ee___DY_Low = node_highmll_ee.Filter("mll<70", "cut_DY_Low");
     node_highmll_ee___DY_Low = SafeDefine(node_highmll_ee___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -288,6 +292,9 @@ int main() {
     hist_map_1D["highmll_ee"].push_back(node_highmll_ee.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["highmll_ee___DY_Low"].push_back(node_highmll_ee___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_ee___DY_High"].push_back(node_highmll_ee___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["highmll_ee"].push_back(node_highmll_ee.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["highmll_ee___DY_Low"].push_back(node_highmll_ee___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["highmll_ee___DY_High"].push_back(node_highmll_ee___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_lowmll_mumu = current_node.Filter("mll>40 && mll<120  && mumu", "lowmll_mumu");
     ROOT::RDF::RNode node_lowmll_mumu___DY_Low = node_lowmll_mumu.Filter("mll<70", "cut_DY_Low");
     node_lowmll_mumu___DY_Low = SafeDefine(node_lowmll_mumu___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -305,6 +312,9 @@ int main() {
     hist_map_1D["lowmll_mumu"].push_back(node_lowmll_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["lowmll_mumu___DY_Low"].push_back(node_lowmll_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["lowmll_mumu___DY_High"].push_back(node_lowmll_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["lowmll_mumu"].push_back(node_lowmll_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["lowmll_mumu___DY_Low"].push_back(node_lowmll_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["lowmll_mumu___DY_High"].push_back(node_lowmll_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_highmll_mumu = current_node.Filter("mll>120 && mumu", "highmll_mumu");
     ROOT::RDF::RNode node_highmll_mumu___DY_Low = node_highmll_mumu.Filter("mll<70", "cut_DY_Low");
     node_highmll_mumu___DY_Low = SafeDefine(node_highmll_mumu___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -322,6 +332,9 @@ int main() {
     hist_map_1D["highmll_mumu"].push_back(node_highmll_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["highmll_mumu___DY_Low"].push_back(node_highmll_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["highmll_mumu___DY_High"].push_back(node_highmll_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["highmll_mumu"].push_back(node_highmll_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["highmll_mumu___DY_Low"].push_back(node_highmll_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["highmll_mumu___DY_High"].push_back(node_highmll_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_DY_cr = current_node.Filter("(mll>70 && mll<120)", "DY_cr");
     ROOT::RDF::RNode node_DY_cr___DY_Low = node_DY_cr.Filter("mll<70", "cut_DY_Low");
     node_DY_cr___DY_Low = SafeDefine(node_DY_cr___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -339,6 +352,9 @@ int main() {
     hist_map_1D["DY_cr"].push_back(node_DY_cr.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr___DY_Low"].push_back(node_DY_cr___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr___DY_High"].push_back(node_DY_cr___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr"].push_back(node_DY_cr.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["DY_cr___DY_Low"].push_back(node_DY_cr___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr___DY_High"].push_back(node_DY_cr___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_DY_cr_eleele = node_DY_cr.Filter("(ee)", "DY_cr_eleele");
     ROOT::RDF::RNode node_DY_cr_eleele___DY_Low = node_DY_cr_eleele.Filter("mll<70", "cut_DY_Low");
     node_DY_cr_eleele___DY_Low = SafeDefine(node_DY_cr_eleele___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -356,6 +372,9 @@ int main() {
     hist_map_1D["DY_cr_eleele"].push_back(node_DY_cr_eleele.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr_eleele___DY_Low"].push_back(node_DY_cr_eleele___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_eleele___DY_High"].push_back(node_DY_cr_eleele___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr_eleele"].push_back(node_DY_cr_eleele.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["DY_cr_eleele___DY_Low"].push_back(node_DY_cr_eleele___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr_eleele___DY_High"].push_back(node_DY_cr_eleele___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
     auto node_DY_cr_mumu = node_DY_cr.Filter("(mumu)", "DY_cr_mumu");
     ROOT::RDF::RNode node_DY_cr_mumu___DY_Low = node_DY_cr_mumu.Filter("mll<70", "cut_DY_Low");
     node_DY_cr_mumu___DY_Low = SafeDefine(node_DY_cr_mumu___DY_Low, "my_sample_weight_DY_Low", "(my_sample_weight)*(1.00)");
@@ -373,6 +392,9 @@ int main() {
     hist_map_1D["DY_cr_mumu"].push_back(node_DY_cr_mumu.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight"));
     hist_map_1D["DY_cr_mumu___DY_Low"].push_back(node_DY_cr_mumu___DY_Low.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_Low"));
     hist_map_1D["DY_cr_mumu___DY_High"].push_back(node_DY_cr_mumu___DY_High.Histo1D<float>({"h_mll", "mll", 200, 10, 500}, "mll", "my_sample_weight_DY_High"));
+    hist_map_1D["DY_cr_mumu"].push_back(node_DY_cr_mumu.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight"));
+    hist_map_1D["DY_cr_mumu___DY_Low"].push_back(node_DY_cr_mumu___DY_Low.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_Low"));
+    hist_map_1D["DY_cr_mumu___DY_High"].push_back(node_DY_cr_mumu___DY_High.Histo1D<float>({"h_mjj", "mjj", 100, 10, 3000}, "mjj", "my_sample_weight_DY_High"));
 
     std::vector<std::string> list_of_variables_1D;
     std::vector<std::string> list_of_variables_2D;
@@ -385,6 +407,8 @@ int main() {
     list_of_variables_1D.push_back("pt1");
     list_of_variables_fold_1D.push_back(3);
     list_of_variables_1D.push_back("mll");
+    list_of_variables_fold_1D.push_back(3);
+    list_of_variables_1D.push_back("mjj");
     list_of_variables_fold_1D.push_back(3);
 
 
@@ -480,8 +504,8 @@ int main() {
       if (pos_triple != std::string::npos) {
         std::string rest = cut_label.substr(pos_triple + 3);
         std::string sN = "DY";
-        size_t pos = cut_label.find(sN);
-        sub_name = cut_label.substr(pos + sN.length() + 1);
+        size_t pos = rest.find(sN);
+        sub_name = rest.substr(pos + sN.length() + 1);
         current_cut = cut_label.substr(0, pos_triple);
       }
       TDirectory *dir = out_file.GetDirectory(current_cut.c_str());

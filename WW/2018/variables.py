@@ -55,6 +55,22 @@ variables['mll']  = {   'name': 'mll',
                         }
 #
 #
+#
+variables['mll']  = {   'name': 'myVariableMll',
+                        'range' : (200,10,500),
+                        'xaxis' : 'mll TEST [GeV]',
+                        'fold' : 3,
+                        }
+#
+#
+#
+variables['mjj']  = {   'name': 'mjj',
+                        'range' : (100,10,3000),
+                        'xaxis' : 'mjj TEST [GeV]',
+                        'fold' : 3,
+                        }
+#
+#
 # variables['mll_mybins']  = {   'name': 'mll',
 #                         'range' : ([12, 17, 25, 30, 35, 40, 45, 65, 200]),
 #                         'xaxis' : 'mll [GeV]',
