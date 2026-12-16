@@ -11,7 +11,7 @@ supercut = '   Lepton_pdgId.size() > 1 \
 # njet is defined in aliases.py
 #
 
-cuts['FRmeasurement-emu'] = {
+cuts['FRmeasurement_emu'] = {
    'expr': 'emu',
    'categories' : {
       '0j' : 'njet == 0',
@@ -21,7 +21,7 @@ cuts['FRmeasurement-emu'] = {
 }
 
 
-cuts['FRmeasurement-mue'] = {
+cuts['FRmeasurement_mue'] = {
    'expr': 'mue',
    'categories' : {
       '0j' : 'njet == 0',
@@ -30,7 +30,7 @@ cuts['FRmeasurement-mue'] = {
    }
 }
 
-cuts['FRmeasurement-ee'] = {
+cuts['FRmeasurement_ee'] = {
    'expr': 'ee',
    'categories' : {
       '0j' : 'njet == 0',
@@ -39,7 +39,7 @@ cuts['FRmeasurement-ee'] = {
    }
 }
 
-cuts['FRmeasurement-mumu'] = {
+cuts['FRmeasurement_mumu'] = {
    'expr': 'mumu',
    'categories' : {
       '0j' : 'njet == 0',
