@@ -60,21 +60,21 @@ groupPlot['Wrong sign'] = {
     'fill'    : 1001,
 }
 
-groupPlot['Fake'] = {
-    'nameHR'  : 'Nonprompt',
-    'isSignal': 0,
-    'color'   : rgb(*palette["LightBlue"]),
-    'samples' : ['Fake'],
-    'fill'    : 1001,
-}
+# groupPlot['Fake'] = {
+#     'nameHR'  : 'Nonprompt',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["LightBlue"]),
+#     'samples' : ['Fake'],
+#     'fill'    : 1001,
+# }
 
-groupPlot['WZ_EWK'] = {
-    'nameHR'  : 'WZ EWK',
-    'isSignal': 0,
-    'color'   : rgb(*palette["RoseWZ"]),
-    'samples' : ['WZJJ_EWK', 'WZSJJ_EWK'],
-    'fill'    : 1001,
-}
+# groupPlot['WZ_EWK'] = {
+#     'nameHR'  : 'WZ EWK',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["RoseWZ"]),
+#     'samples' : ['WZJJ_EWK', 'WZSJJ_EWK'],
+#     'fill'    : 1001,
+# }
 
 groupPlot['WZ_QCD'] = {
     'nameHR'  : 'WZ QCD',
@@ -100,21 +100,21 @@ groupPlot['Higgs'] = {
     'fill'    : 1001,
 }
 
-groupPlot['VBS SSWW'] = {
-    'nameHR'  : 'VBS SSWW',
-    'isSignal': 0,
-    'color'   : rgb(*palette["CrimsonSig"]),
-    'samples' : ['WW_EWK'],
-    'fill'    : 1001,
-}
+# groupPlot['VBS SSWW'] = {
+#     'nameHR'  : 'VBS SSWW',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["CrimsonSig"]),
+#     'samples' : ['WW_EWK'],
+#     'fill'    : 1001,
+# }
 
-groupPlot['QCD SSWW'] = {
-    'nameHR'  : 'QCD SSWW',
-    'isSignal': 0,
-    'color'   : rgb(*palette["Yellow"]),
-    'samples' : ['WW_QCD', 'WW_Int'],
-    'fill'    : 1001,
-}
+# groupPlot['QCD SSWW'] = {
+#     'nameHR'  : 'QCD SSWW',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["Yellow"]),
+#     'samples' : ['WW_QCD', 'WW_Int'],
+#     'fill'    : 1001,
+# }
 
 # ------------------------------------------------
 # plot
@@ -288,12 +288,12 @@ plot['tVx'] = {
     'scale'   : 1.0,
 }
 
-plot['Fake'] = {
-    'color'   : rgb(*palette["Violet"]),
-    'isSignal': 0,
-    'isData'  : 0,
-    'scale'   : 1.0,
-}
+# plot['Fake'] = {
+#     'color'   : rgb(*palette["Violet"]),
+#     'isSignal': 0,
+#     'isData'  : 0,
+#     'scale'   : 1.0,
+# }
 
 
 
