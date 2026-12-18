@@ -90,7 +90,7 @@ variables['etaj2'] = {
     'fold' : 3,
 }
 
-variables['dnn2s'] = {
+variables['dnn2s_flat4'] = {
     'name' : 'dnn2s_unrolled',
     'range': (24, 0, 6),
     'xaxis': 'DNN a due stadi (4 bin per cella)',
