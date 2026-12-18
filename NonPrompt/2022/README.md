@@ -13,6 +13,9 @@ Prepare the scripts:
 
     mkShapes.py  --pycfg=configuration.py
     mkShapes.py  --pycfg=configurationDenominator.py
+    mkShapes.py  --pycfg=configurationLooseTight.py
+    mkShapes.py  --pycfg=configurationTightLoose.py
+
 
 NB: the preparation of the scripts will clean all the compiled code.
 
@@ -29,13 +32,19 @@ Submit on batch system (if the excutable was not compiled, it will compile and t
     mkShapes.py  --pycfg=configuration.py --submitBatch
     mkShapes.py  --pycfg=configuration.py --submit
 
+    mkShapes.py  --pycfg=configuration.py --submitBatch
     mkShapes.py  --pycfg=configurationDenominator.py --submitBatch
+    mkShapes.py  --pycfg=configurationLooseTight.py --submitBatch
+    mkShapes.py  --pycfg=configurationTightLoose.py --submitBatch
 
 Check if done:
 
     mkShapes.py  --pycfg=configuration.py --checkBatch
 
+    mkShapes.py  --pycfg=configuration.py --checkBatch
     mkShapes.py  --pycfg=configurationDenominator.py --checkBatch
+    mkShapes.py  --pycfg=configurationLooseTight.py --checkBatch
+    mkShapes.py  --pycfg=configurationTightLoose.py --checkBatch
 
 Resubmit:
 
@@ -47,6 +56,12 @@ Hadd the root files:
     mkShapes.py  --pycfg=configuration.py --hadd
     mkShapes.py  --pycfg=configuration.py --haddBatch
 
+    mkShapes.py  --pycfg=configurationDenominator.py --hadd
+
+    mkShapes.py  --pycfg=configuration.py --hadd
+    mkShapes.py  --pycfg=configurationDenominator.py --hadd
+    mkShapes.py  --pycfg=configurationLooseTight.py --hadd
+    mkShapes.py  --pycfg=configurationTightLoose.py --hadd
 
 Plot:
 
@@ -59,6 +74,7 @@ Plot:
     mkPlot.py  --pycfg=configuration.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions  --silentMode
 
 
+    mkPlot.py  --pycfg=configurationDenominator.py  --showIntegralLegend 1 --skipMissingNuisance
 
 
 Datacards:

@@ -75,11 +75,11 @@ DataTrig = {
 ############ MC COMMON ##################
 #########################################
 
-# mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l * LepWPCut * LepWPSF'
-# mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l * LepWPCut * LepWPSF'
+mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l * LepWPLooseLoose * LepWPSF'
+mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l * LepWPLooseLoose * LepWPSF'
 
-mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l'
-mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l'
+# mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l'
+# mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l'
 
 
 
@@ -494,8 +494,8 @@ samples['WW_Int'] = {
 # ############
 samples['DATA'] = {
     'name': {},
-    # 'weight': 'LepWPCut*METFilter_DATA',
-    'weight': 'METFilter_DATA',
+    'weight': 'LepWPLooseLoose*METFilter_DATA',
+    # 'weight': 'METFilter_DATA',
     'weights': {},
     'isData': ['all'],
     'FilesPerJob': 15

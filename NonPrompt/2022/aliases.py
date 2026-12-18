@@ -24,6 +24,31 @@ aliases['LepWPCut'] = {
     'samples': ALL
 }
 
+aliases['LepWPTightLoose'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])'
+            ' && !(abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])',
+    'samples': ALL
+}
+
+
+aliases['LepWPLooseTight'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])'
+            ' && !(abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])',
+    'samples': ALL
+}
+
+
+aliases['LepWPLooseLoose'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && !(abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])'
+            ' && !(abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])',
+    'samples': ALL
+}
+
+
+
 aliases['LepWPSF'] = {
     'expr': 'LepSF2l__ele_'+eleWP+'__mu_'+muWP,
     'samples': mcALL

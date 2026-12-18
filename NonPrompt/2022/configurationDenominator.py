@@ -3,7 +3,7 @@
 tag = 'NonPrompt'
 
 # used by mkShape to define output directory for root files
-outputDir = 'rootFileDenominator'
+outputDir = 'rootFileLooseLoose'
 
 # file with list of aliases
 aliasesFile = 'aliases.py'
@@ -32,11 +32,15 @@ lumi = 8.0
 
 # used by mkPlot to define output directory for plots
 # different from "outputDir" to do things more tidy
-outputDirPlots = 'plotsDenominator'
+outputDirPlots = 'plotsLooseLoose'
 
 
 # used by mkDatacards to define output directory for datacards
 outputDirDatacard = 'datacards'
+
+
+scripts_run_folder    = "scripts_run_LooseLoose/"
+script_batch_location = "scripts_batch_LooseLoose/"
 
 
 
