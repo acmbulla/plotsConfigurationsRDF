@@ -86,8 +86,7 @@ folder_where_to_save_trees = '/eos/cms/store/group/phys_smp/ec/Latinos/HWWNano/S
 # silenzio se qualcuno la cambia la'. Il cwd e' la directory di configurazione
 # (e' da la' che vengono letti configuration.py e tutti gli altri).
 _ALL   = [_s for _s in samples]
-_fakes = [_s for _s in samples if _s == 'Fake' or _s.startswith('Fake_')]
-_mc    = [_s for _s in samples if _s != 'DATA' and _s not in _fakes]
+_mc    = [_s for _s in samples if _s not in ('DATA', 'Fake')]
 
 def _from_aliases(_name):
     """Il letterale assegnato a `_name` in aliases.py, senza eseguirlo."""
