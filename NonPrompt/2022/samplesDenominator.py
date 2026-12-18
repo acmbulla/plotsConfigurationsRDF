@@ -75,8 +75,8 @@ DataTrig = {
 ############ MC COMMON ##################
 #########################################
 
-mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l * LepWPLooseLoose * LepWPSF'
-mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l * LepWPLooseLoose * LepWPSF'
+mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l * LepWPLooseLooseCut * LepWPSF'
+mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l * LepWPLooseLooseCut * LepWPSF'
 
 # mcCommonWeightNoMatch = 'XSWeight * METFilter_Common * SFweight2l'
 # mcCommonWeight        = 'XSWeight * METFilter_Common * PromptGenLepMatch2l * SFweight2l'
