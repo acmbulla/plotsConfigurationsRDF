@@ -25,9 +25,11 @@ variables['ptl2']  = {
                            'fold'  : 3
                            }
 
-
+#
+# NB: both x and y variables must be defined somewhere (variables.py or aliases.py) or already in the variables in the ttree
+#
 variables['ptl1vsptl2']  = {
-                           'name': 'Lepton_pt[0]:Lepton_pt[1]',   # NB: only one ":" is allowed
+                           'name': 'ptl1:ptl2',   # NB: only one ":" is allowed
                            'range' : ([0, 25, 30, 35, 50],[0, 25, 30, 35, 50],),
                            'xaxis' : 'p_{T} 1st lepton [GeV] : p_{T} 2nd lepton [GeV]',
                            'fold'  : 3,
