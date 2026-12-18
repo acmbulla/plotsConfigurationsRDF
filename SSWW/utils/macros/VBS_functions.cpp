@@ -15,6 +15,55 @@ inline float lepton_mass(int pdgId) {
 }
 
 //
+// deltaPhi / deltaR -- scalar, loop-free, non-finite-safe
+//
+// std::remainder, NOT the idiom
+//
+//     while (dphi >  M_PI) dphi -= 2*M_PI;
+//     while (dphi < -M_PI) dphi += 2*M_PI;
+//
+// which does not terminate unless dphi is already small:
+//
+//   * dphi = +inf  -> the test stays true and inf - 2*pi is still inf;
+//   * |dphi| above ~5e7 -> the ULP of a float that size is already larger
+//     than 2*pi, so dphi -= 2*M_PI rounds back to the same value and the
+//     loop makes no progress.
+//
+// Either case spins at 100% CPU inside the event loop with no error and no
+// I/O, which is how the varied-nCleanJet jobs sat for eight hours on a
+// single entry. A '_suffix' friend shorter than the nominal file it shadows
+// is read past its end, and the uninitialised bits reinterpreted as float
+// are exactly such values.
+//
+// remainder() is branchless, maps finite input into [-pi, pi] exactly, and
+// returns NaN for non-finite input instead of looping.
+//
+inline float deltaPhi(float phi1, float phi2) {
+    return std::remainder(phi1 - phi2, 2.f * (float)M_PI);
+}
+
+// DeltaR of ONE pair. Not ROOT::VecOps::DeltaR, which is element-wise and
+// throws on collections of different lengths (see minDeltaRLepJet below).
+//
+// Returns -1 unless every input is inside the range nanoAOD can actually
+// hold. isfinite() alone is NOT enough: a garbage phi of 1e38 is finite, and
+// remainder() folds it to a perfectly plausible 1.06 rad, which would enter a
+// histogram as a real number instead of being caught. nanoAOD stores phi in
+// [-pi, pi] and no detector eta exceeds ~6, so anything outside did not come
+// from the file as intended -- it came from reading past the end of a friend.
+inline bool angleIsSane(float eta, float phi) {
+    return std::isfinite(eta) && std::isfinite(phi) &&
+           std::abs(eta) < 10.f && std::abs(phi) <= 3.1416f;
+}
+
+inline float deltaR(float eta1, float phi1, float eta2, float phi2) {
+    if (!angleIsSane(eta1, phi1) || !angleIsSane(eta2, phi2)) return -1.f;
+    const float deta = eta1 - eta2;
+    const float dphi = deltaPhi(phi1, phi2);
+    return std::sqrt(deta*deta + dphi*dphi);
+}
+
+//
 // computeWZvars
 // Returns: [0] mll_Z  [1] mlll  [2] idx_W  [3] category
 //          [4] pt_W   [5] pt_Z1 [6] pt_Z2  [7] proxyW_W
@@ -227,12 +276,10 @@ ROOT::RVec<float> dr_lj(
     result.reserve(4);
     for (int iL = 0; iL < 2; iL++) {
         for (int iJ = 0; iJ < 2; iJ++) {
-            float deta = Lepton_eta[iL] - CleanJet_eta[iJ];
-            float dphi = Lepton_phi[iL] - CleanJet_phi[iJ];
-            // wrap dphi in [-pi, pi]
-            while (dphi >  M_PI) dphi -= 2*M_PI;
-            while (dphi < -M_PI) dphi += 2*M_PI;
-            result.push_back(std::sqrt(deta*deta + dphi*dphi));
+            // -1 for a pair with a non-finite input, same sentinel as the
+            // empty-collection return above.
+            result.push_back(deltaR(Lepton_eta[iL], Lepton_phi[iL],
+                                    CleanJet_eta[iJ], CleanJet_phi[iJ]));
         }
     }
     return result;  // [dr(l1,j1), dr(l1,j2), dr(l2,j1), dr(l2,j2)]
@@ -515,12 +562,13 @@ float minDeltaRLepJet(
     float best = std::numeric_limits<float>::max();
     for (int iL = 0; iL < nL; ++iL) {
         for (int iJ = 0; iJ < nJ; ++iJ) {
-            if (jet_pt[iJ] <= jetPtMin) continue;
-            const float deta = lep_eta[iL] - jet_eta[iJ];
-            float dphi = lep_phi[iL] - jet_phi[iJ];
-            while (dphi >  M_PI) dphi -= 2*M_PI;
-            while (dphi < -M_PI) dphi += 2*M_PI;
-            const float dr = std::sqrt(deta*deta + dphi*dphi);
+            // !(pt > min), not (pt <= min): the two differ on NaN, and
+            // `NaN <= 30.f` is false, which used to let a jet with a garbage
+            // pt through the threshold and its garbage phi into the wrap.
+            if (!(jet_pt[iJ] > jetPtMin)) continue;
+            const float dr = deltaR(lep_eta[iL], lep_phi[iL],
+                                    jet_eta[iJ], jet_phi[iJ]);
+            if (dr < 0.f) continue;              // non-finite input, skip pair
             if (dr < best) best = dr;
         }
     }

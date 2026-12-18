@@ -45,6 +45,32 @@ def rgb(r, g, b):
     return ROOT.TColor.GetColor(r/255., g/255., b/255.)
 
 
+groupPlot['VBS_SSWW_WWCM_LL'] = {
+    'nameHR'  : 'SSWW LL',
+    'isSignal': 0,
+    'color'   : rgb(*palette["FerrariRed"]),
+    'samples' : ['VBS_SSWW_WWCM_LL'],
+    'fill'    : 1001,
+}
+
+groupPlot['VBS_SSWW_WWCM_TL'] = {
+    'nameHR'  : 'SSWW TL',
+    'isSignal': 0,
+    'color'   : rgb(*palette["LightRose"]),
+    'samples' : ['VBS_SSWW_WWCM_TL'],
+    'fill'    : 1001,
+}
+
+groupPlot['VBS_SSWW_WWCM_TT'] = {
+    'nameHR'  : 'SSWW TT',
+    'isSignal': 0,
+    'color'   : rgb(*palette["CrimsonSig"]),
+    'samples' : ['VBS_SSWW_WWCM_TT'],
+    'fill'    : 1001,
+}
+
+
+
 groupPlot['top'] = {
     'nameHR'  : 'top / t#bar{t} + tVx',
     'isSignal': 0,
@@ -118,29 +144,29 @@ groupPlot['QCD SSWW'] = {
 }
 
 
-groupPlot['VBS_SSWW_WWCM_TL'] = {
-    'nameHR'  : 'SSWW TL',
-    'isSignal': 0,
-    'color'   : rgb(*palette["LightRose"]),
-    'samples' : ['VBS_SSWW_WWCM_TL'],
-    'fill'    : 1001,
-}
+# groupPlot['VBS_SSWW_WWCM_TL'] = {
+#     'nameHR'  : 'SSWW TL',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["LightRose"]),
+#     'samples' : ['VBS_SSWW_WWCM_TL'],
+#     'fill'    : 1001,
+# }
 
-groupPlot['VBS_SSWW_WWCM_TT'] = {
-    'nameHR'  : 'SSWW TT',
-    'isSignal': 0,
-    'color'   : rgb(*palette["CrimsonSig"]),
-    'samples' : ['VBS_SSWW_WWCM_TT'],
-    'fill'    : 1001,
-}
+# groupPlot['VBS_SSWW_WWCM_TT'] = {
+#     'nameHR'  : 'SSWW TT',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["CrimsonSig"]),
+#     'samples' : ['VBS_SSWW_WWCM_TT'],
+#     'fill'    : 1001,
+# }
 
-groupPlot['VBS_SSWW_WWCM_LL'] = {
-    'nameHR'  : 'SSWW LL',
-    'isSignal': 0,
-    'color'   : rgb(*palette["FerrariRed"]),
-    'samples' : ['VBS_SSWW_WWCM_LL'],
-    'fill'    : 1001,
-}
+# groupPlot['VBS_SSWW_WWCM_LL'] = {
+#     'nameHR'  : 'SSWW LL',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["FerrariRed"]),
+#     'samples' : ['VBS_SSWW_WWCM_LL'],
+#     'fill'    : 1001,
+# }
 
 
 # ------------------------------------------------
@@ -341,7 +367,7 @@ plot['Fake'] = {
     'color'   : rgb(*palette["Violet"]),
     'isSignal': 0,
     'isData'  : 0,
-    'scale'   : 0.5,
+    'scale'   : 1.0,
 }
 
 
@@ -351,7 +377,7 @@ plot['DATA'] = {
     'color'   : 1,
     'isSignal': 0,
     'isData'  : 1,
-    'isBlind' : 0,
+    'isBlind' : 1,
     'scale'   : 1.0,
 }
 
@@ -359,6 +385,6 @@ plot['DATA'] = {
 # ------------------------------------------------
 # legend
 # ------------------------------------------------
-legend['lumi']   = 'L = 307.4 fb^{-1}'
+legend['lumi']   = 'L = 308.6 fb^{-1}'
 legend['sqrt']   = '#sqrt{s} = 13.6 TeV'
 legend['period'] = 5

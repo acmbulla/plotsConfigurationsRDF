@@ -42,13 +42,14 @@ cuts['WW_joint'] = {
         ' && PuppiMET_pt > 30'
         ' && zstar_VV < 0.75'
         ' && mjj > 200'
+        ' && bVeto'
     ),
     'categories': {
         # Il segnale: b-veto, diviso in mjj. La categoria alta e' quella che
         # porta il segnale, la bassa vincola il fondo QCD con la stessa
         # selezione leptonica.
-        'SR_lowmjj'  : 'bVeto && mjj < 500',
-        'SR'         : 'bVeto && mjj > 500',
+        'SR_lowmjj'  : 'mjj < 500',
+        'SR'         : 'mjj > 500',
     }
 }
 
@@ -61,12 +62,13 @@ cuts['VR_joint'] = {
         ' && PuppiMET_pt > 30'
         ' && zstar_VV < 0.75'
         ' && mjj > 200'
+        ' && bReq'
     ),
     'categories': {
         # Le due VR: identiche alle SR ma con il b-tag richiesto, cioe' il
         # fondo di top e il nonprompt arricchiti nella stessa cinematica.
-        'VR_lowmjj'  : 'bReq && mjj < 500',
-        'VR'         : 'bReq && mjj > 500',
+        'VR_lowmjj'  : 'mjj < 500',
+        'VR'         : 'mjj > 500',
     }
 }
 
@@ -257,20 +259,3 @@ cuts['VR_joint'] = {
 #     #     'mmmm' : 'mmmm',
 #     # }
 # }
-
-
-##########################################################################
-# Regione di dump per l'ntupla di allenamento (solo 2022EE)
-#
-# Non e' una regione dell'analisi: la usa snapshot.py per scrivere le colonne
-# `dnn_*` con una selezione volutamente larga. Resta qui perche' togliendola si
-# rompe la produzione dell'ntupla; non entra in nessun datacard.
-##########################################################################
-cuts['DNN_dump'] = {
-    'expr': (
-        'mjj > 200'
-        ' && ('
-        '      (nLepSel == 2 && Lepton_pt[1] > 20 && (ee || mumu || emu) && mll > 20)'
-        ' )'
-    ),
-}

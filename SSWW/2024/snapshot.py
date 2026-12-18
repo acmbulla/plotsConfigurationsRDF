@@ -142,7 +142,10 @@ aliases['SelLep_dphiMET'] = {
 # quantificatore diverso: il denominatore legacy non si ricostruisce dai
 # contatori, serve questo array.
 aliases['SelLep_drJet0'] = {
-    'expr': ('nCleanJet > 0'
+    # CleanJet_pt.size(), not nCleanJet: the counter is nominal in the
+    # varied friends while CleanJet_eta/phi below are varied, so the guard
+    # has to come from the same arrays it is guarding. See aliases.py.
+    'expr': ('CleanJet_pt.size() > 0'
              ' ? ROOT::VecOps::DeltaR('
              '     SelLep_eta,'
              '     ROOT::VecOps::RVec<float>(SelLep_eta.size(), CleanJet_eta[0]),'
@@ -426,6 +429,11 @@ _selection = [
 # Jet. CleanJet_phi e' il branch caro (4.7 B/evento) e c'e' per una ragione
 # sola: il dR dell'away jet a un raggio che non sia uno dei tre pre-cotti.
 _jets = [
+    # Scritto, ma NON leggerlo: nei file variati i friend '_suffix' sostituiscono
+    # gli array CleanJet_* e lasciano questo counter al valore nominale, quindi
+    # qui dentro e' sbagliato per costruzione. Il numero di jet si deriva da
+    # CleanJet_pt.size(), che e' l'unica fonte coerente con gli array che si
+    # indicizzano. Vedi aliases.py e miaocheck.log.
     'nCleanJet',
     'CleanJet_pt',
     'CleanJet_eta',

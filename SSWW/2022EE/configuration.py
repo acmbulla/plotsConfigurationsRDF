@@ -4,7 +4,7 @@ tag = 'SSWW'
 # La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
 # proposito: il run precedente sta in rootFile/261012_22EE e non va
 # sovrascritto, anche perche' e' quello con cui si confronta.
-tagger = '261130_22EE'
+tagger = '261211_22EE'
 # tagger = '261012_22EE'
 
 # used by mkShape to define output directory for root files

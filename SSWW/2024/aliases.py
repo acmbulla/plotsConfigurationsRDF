@@ -344,14 +344,26 @@ for kind, label in [
             'function'     : f'fr_reader_{N}l_{label or "nominal"}',
             # The typed Define() matches column types exactly and never converts,
             # unlike the JIT-compiled 'expr' this replaces, so each column is cast
-            # to exactly what operator() declares. nCleanJet is Int_t, which
-            # already matches the int parameter; pt/eta are float and Lepton_pdgId
-            # is int, as VBS_functions.cpp already relies on.
+            # to exactly what operator() declares. The jet count is cast to
+            # the int parameter; pt/eta are float and Lepton_pdgId is int, as
+            # VBS_functions.cpp already relies on.
+            # NOT nCleanJet. The varied '_suffix' friends replace the six
+            # CleanJet_* arrays but carry the counter unsuffixed, so the
+            # redefinition falls back to the NOMINAL nCleanJet: miaocheck.log
+            # reports it SHADOWED in every jet nuisance and the collection
+            # STALE in 18 of them (e.g. JERUp entry 51, nCleanJet=4 against
+            # arrays of length 3). The reader loops `iJ != nCleanJet` and
+            # indexes CleanJet_pt[iJ], so a counter larger than the arrays
+            # reads out of bounds -- the b-tag SF segfault, and the garbage
+            # float that hung minDeltaRLepJet for eight hours. The arrays are
+            # the only self-consistent source of the jet count, and deriving
+            # it from CleanJet_pt varies correctly for free, because
+            # CleanJet_pt itself is varied.
             'variables'    : ['SelLep_pdgId', 'SelLep_pt', 'SelLep_eta',
                               'SelLep_isTightMuon',
                               'SelLep_isTightElectron',
                               'SelLep_muonIdx',
-                              'CleanJet_pt', '(int)nCleanJet'],
+                              'CleanJet_pt', '(int)CleanJet_pt.size()'],
             'samples'      : fakes,
         }
 
@@ -456,12 +468,24 @@ for flavour in ['bc', 'light']:
             # The typed Define() matches column types exactly and never converts,
             # unlike the JIT-compiled 'expr' this replaces, so every column whose
             # branch type differs from the operator() parameter is cast here:
-            #   nCleanJet          is Int_t, operator() takes unsigned int
+            #   the jet count      operator() takes unsigned int
             #   Jet_hadronFlavour  is UChar_t from NanoAODv12 on, declared RVecI
             # CleanJet_pt/eta are float and CleanJet_jetIdx really is ULong64_t,
             # as VBS_functions.cpp already relies on.
+            # NOT nCleanJet. The varied '_suffix' friends replace the six
+            # CleanJet_* arrays but carry the counter unsuffixed, so the
+            # redefinition falls back to the NOMINAL nCleanJet: miaocheck.log
+            # reports it SHADOWED in every jet nuisance and the collection
+            # STALE in 18 of them (e.g. JERUp entry 51, nCleanJet=4 against
+            # arrays of length 3). The reader loops `iJ != nCleanJet` and
+            # indexes CleanJet_pt[iJ], so a counter larger than the arrays
+            # reads out of bounds -- the b-tag SF segfault, and the garbage
+            # float that hung minDeltaRLepJet for eight hours. The arrays are
+            # the only self-consistent source of the jet count, and deriving
+            # it from CleanJet_pt varies correctly for free, because
+            # CleanJet_pt itself is varied.
             'variables'    : ['CleanJet_pt', 'CleanJet_eta', 'CleanJet_jetIdx',
-                              '(unsigned int)nCleanJet',
+                              '(unsigned int)CleanJet_pt.size()',
                               'ROOT::VecOps::RVec<int>(Jet_hadronFlavour)',
                               f'Jet_btag{bAlgo}'],
             'samples'      : mc,
