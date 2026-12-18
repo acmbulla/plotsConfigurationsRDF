@@ -1,9 +1,6 @@
 # example of configuration file
 
 tag = 'SSWW'
-# La passata del 25 novembre 2026, con tutte le incertezze. Il tagger e' nuovo di
-# proposito: il run precedente sta in rootFile/261012_Run3 e non va
-# sovrascritto, anche perche' e' quello con cui si confronta.
 tagger = '261211_Run3_test'
 tag = tag + "_" + tagger
 
