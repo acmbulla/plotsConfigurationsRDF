@@ -3,7 +3,14 @@
 # two same sign leptons
 #
 supercut = '   Lepton_pdgId.size() > 1 \
-            && Lepton_pdgId[0] * Lepton_pdgId[1] > 0 '
+            && Lepton_pdgId[0] * Lepton_pdgId[1] > 0 \
+            && PuppiMET_pt>30 \
+            && Lepton_electronTightCharge[0] == 2 \
+            && Lepton_electronTightCharge[1] == 2 '
+
+#
+# electronTightCharge == 2
+#
 
 
 

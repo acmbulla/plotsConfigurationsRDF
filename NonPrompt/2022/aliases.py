@@ -29,7 +29,11 @@ aliases['LepWPSF'] = {
     'samples': mcALL
 }
 
-
+aliases['tightCharge'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[0]) == 13 || Electron_tightCharge[Lepton_electronIdx[0]] == 2)'
+            ' && (abs(Lepton_pdgId[1]) == 13 || Electron_tightCharge[Lepton_electronIdx[1]] == 2)'
+}
 
 aliases['mumu'] = {
     'expr': 'abs(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * abs(Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 13*13',

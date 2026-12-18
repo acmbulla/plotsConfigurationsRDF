@@ -38,3 +38,12 @@ variables['njet']  = {
                        'fold' : 2
                        }
 
+variables['met']  = {   'name': 'PuppiMET_pt',
+                        'range' : (20,0,200),
+                        'xaxis' : 'p_{T}^{miss} [GeV]',
+                        'fold' : 3,
+                        }
+
+
+
+

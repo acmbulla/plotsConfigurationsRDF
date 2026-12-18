@@ -23,7 +23,7 @@ Compile the scripts on cluster:
 
     mkShapes.py  --pycfg=configuration.py     --parallelCompile
 
-Submit on batch system:
+Submit on batch system (if the excutable was not compiled, it will compile and then run):
 
     mkShapes.py  --pycfg=configuration.py --submitBatch
     mkShapes.py  --pycfg=configuration.py --submit
