@@ -32,7 +32,8 @@ aliases['LepWPSF'] = {
 aliases['tightCharge'] = {
     'expr': 'Lepton_pdgId.size() > 1'
             ' && (abs(Lepton_pdgId[0]) == 13 || Electron_tightCharge[Lepton_electronIdx[0]] == 2)'
-            ' && (abs(Lepton_pdgId[1]) == 13 || Electron_tightCharge[Lepton_electronIdx[1]] == 2)'
+            ' && (abs(Lepton_pdgId[1]) == 13 || Electron_tightCharge[Lepton_electronIdx[1]] == 2)',
+    'samples': ALL
 }
 
 aliases['mumu'] = {
