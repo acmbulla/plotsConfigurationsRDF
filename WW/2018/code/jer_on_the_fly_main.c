@@ -58,19 +58,19 @@ for (int ivariation = 0; ivariation<Nvariation_myJER; ivariation++) {
   varied_df = varied_df.Vary(
     "CleanJet_pt",
     "ROOT::RVec<ROOT::RVecF>{__" + std::to_string(ivariation) + "CleanJet_pt_myJERUp, __" + std::to_string(ivariation) + "CleanJet_pt_myJERDown}",
-                             {"up","do"},
+                             {"Up","Down"},
                              "__NORM__" + std::to_string(ivariation) + "_CMS_my_res_j_XXXX"
   );
   varied_df = varied_df.Vary(
     "CleanJet_eta",
     "ROOT::RVec<ROOT::RVecF>{__" + std::to_string(ivariation) + "CleanJet_eta_myJERUp, __" + std::to_string(ivariation) + "CleanJet_eta_myJERDown}",
-                             {"up","do"},
+                             {"Up","Down"},
                              "__NORM__" + std::to_string(ivariation) + "_CMS_my_res_j_XXXX"
   );
   varied_df = varied_df.Vary(
     "CleanJet_phi",
     "ROOT::RVec<ROOT::RVecF>{__" + std::to_string(ivariation) + "CleanJet_phi_myJERUp, __" + std::to_string(ivariation) + "CleanJet_phi_myJERDown}",
-                             {"up","do"},
+                             {"Up","Down"},
                              "__NORM__" + std::to_string(ivariation) + "_CMS_my_res_j_XXXX"
   );
 }

@@ -83,6 +83,12 @@ samples['DY'] = {
     }
 }
 
+#
+# NB: in case of differences only in weights and not cuts
+#     write
+#     'cut' : 'true'
+#
+#
 
 ############ Top ############
 
