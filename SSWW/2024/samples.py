@@ -510,7 +510,7 @@ samples['VBS_SSWW_WWCM_TT'] = {
 files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_EWK_noTop')
 samples['WW_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * kfWW',
     'MaxEventsPerJob': 1000000,
 #    'splitParts': 10,
 #    'useParts'  : [0, 1, 2, 3],
