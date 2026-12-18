@@ -12,6 +12,7 @@ Histogram production
 Prepare the scripts:
 
     mkShapes.py  --pycfg=configuration.py
+    mkShapes.py  --pycfg=configurationDenominator.py
 
 NB: the preparation of the scripts will clean all the compiled code.
 
@@ -28,9 +29,13 @@ Submit on batch system (if the excutable was not compiled, it will compile and t
     mkShapes.py  --pycfg=configuration.py --submitBatch
     mkShapes.py  --pycfg=configuration.py --submit
 
+    mkShapes.py  --pycfg=configurationDenominator.py --submitBatch
+
 Check if done:
 
     mkShapes.py  --pycfg=configuration.py --checkBatch
+
+    mkShapes.py  --pycfg=configurationDenominator.py --checkBatch
 
 Resubmit:
 
